@@ -2,19 +2,24 @@
 
 Retro-futuristic NYC trading & territory strategy game built with HTML5 Canvas and Tailwind CSS.
 
-## Play in Safari (iPhone & Desktop)
+## Play on Mobile (Android & iPhone)
 
-**Live Game URL (after enabling GitHub Pages):** https://seanworks925.github.io/Narco-Wars/
+**Live Game URL (once GitHub Pages is enabled):** https://seanworks925.github.io/Narco-Wars/
 
-### Install on iPhone (Home Screen App)
+### Install on Android (Chrome PWA)
+1. Open **https://seanworks925.github.io/Narco-Wars/** in **Chrome** on Android.
+2. Tap the **Install** banner (or tap the **3-dot menu (`⋮`) -> Install app / Add to Home screen**).
+3. Launch **Narco Wars** from your app drawer/Home screen as a standalone PWA (offline shell powered by `sw.js` + `manifest.webmanifest`).
+
+### Install on iPhone (Safari)
 1. Open **https://seanworks925.github.io/Narco-Wars/** in **Safari** on your iPhone (or point your Camera app at the QR code below).
 2. Tap the **Share** button (square with an up arrow).
 3. Scroll down and tap **Add to Home Screen** -> **Add**.
 4. Launch **Narco Wars** from your Home Screen like a full-screen app.
 
-![Scan with iPhone Camera to open in Safari](qr-play.png)
+![Scan with Phone Camera to open Live Game](qr-play.png)
 
-> **Repo Owner Note:** To make the live link work, open **Settings -> Pages** on GitHub, choose **Deploy from a branch** -> `main` -> `/ (root)`, and click **Save**.
+> **Repo Owner Setup (Required Once for the `github.io` Link):** On your repository page, click **Settings -> Pages**, under **Build and deployment -> Source** select **Deploy from a branch**, pick **`main`** + **`/ (root)`**, and click **Save**. Wait ~1–2 minutes for `https://seanworks925.github.io/Narco-Wars/` to go live.
 
 ## Touch & Gameplay Features
 - **iPhone Safari Ergonomics**: Full-screen Home Screen manifest (`manifest.webmanifest`), custom app icon (`apple-touch-icon.png`), notch/home-bar safe-area padding, swipe gestures on the street canvas (swipe left for **Burner Phone**, swipe right for **Turf & Crew**), and native iOS Share Sheet support for Score Cards.
