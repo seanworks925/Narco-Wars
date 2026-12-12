@@ -1,6 +1,12 @@
 # Narco Wars: 2027 Next-Gen Edition (v3.1.0)
 
-Retro-futuristic NYC trading & territory strategy game built with HTML5 Canvas and Tailwind CSS.
+Retro-futuristic NYC trading & territory strategy game built as a cross-platform **Progressive Web App (PWA)** for **Android**, **iPhone**, and **Desktop** browsers.
+
+## Preview
+
+| Desktop View | Mobile View (Android & iPhone) |
+| :---: | :---: |
+| ![Narco Wars Desktop View](screenshot-desktop.png) | ![Narco Wars Mobile View](screenshot-mobile.png) |
 
 ## Play on Mobile (Android & iPhone)
 
@@ -8,8 +14,8 @@ Retro-futuristic NYC trading & territory strategy game built with HTML5 Canvas a
 
 ### Install on Android (Chrome PWA)
 1. Open **https://seanworks925.github.io/Narco-Wars/** in **Chrome** on Android.
-2. Tap the **Install** banner (or tap the **3-dot menu (`⋮`) -> Install app / Add to Home screen**).
-3. Launch **Narco Wars** from your app drawer/Home screen as a standalone PWA (offline shell powered by `sw.js` + `manifest.webmanifest`).
+2. Tap the **Install** prompt (or tap the **3-dot menu (`⋮`) -> Install app / Add to Home screen**).
+3. Launch **Narco Wars** from your app drawer or Home screen as a standalone PWA (offline shell powered by [sw.js](sw.js) + [manifest.webmanifest](manifest.webmanifest)).
 
 ### Install on iPhone (Safari)
 1. Open **https://seanworks925.github.io/Narco-Wars/** in **Safari** on your iPhone (or point your Camera app at the QR code below).
@@ -19,10 +25,10 @@ Retro-futuristic NYC trading & territory strategy game built with HTML5 Canvas a
 
 ![Scan with Phone Camera to open Live Game](qr-play.png)
 
-> **Repo Owner Setup (Required Once for the `github.io` Link):** On your repository page, click **Settings -> Pages**, under **Build and deployment -> Source** select **Deploy from a branch**, pick **`main`** + **`/ (root)`**, and click **Save**. Wait ~1–2 minutes for `https://seanworks925.github.io/Narco-Wars/` to go live.
+> **Why would `github.io` return 404?** GitHub Pages must be turned on once in the repository settings: open **[Pages Settings](https://github.com/seanworks925/Narco-Wars/settings/pages)** -> **Build and deployment -> Source** -> choose **Deploy from a branch** -> **`main`** + **`/ (root)`** -> click **Save**, then wait ~1–2 minutes for `https://seanworks925.github.io/Narco-Wars/` to go live.
 
 ## Touch & Gameplay Features
-- **iPhone Safari Ergonomics**: Full-screen Home Screen manifest (`manifest.webmanifest`), custom app icon (`apple-touch-icon.png`), notch/home-bar safe-area padding, swipe gestures on the street canvas (swipe left for **Burner Phone**, swipe right for **Turf & Crew**), and native iOS Share Sheet support for Score Cards.
+- **Cross-Platform Mobile PWA**: Standalone install support for Android Chrome (`sw.js` + `manifest.webmanifest`) and iPhone Safari (`apple-touch-icon.png`), notch/home-bar safe-area padding, swipe gestures on the street canvas (swipe left for **Burner Phone**, swipe right for **Turf & Crew**), and native Share Sheet support for Score Cards.
 - **Dynamic 2D NYC Canvas**: Six distinct boroughs (`Bronx`, `Ghetto`, `Central Park`, `Manhattan`, `Coney Island`, `Brooklyn`) with custom landmarks, weather cycles, skyline drones, street steam, and animations.
 - **Transit & Rideshare**: Travel via `MTA ($0)`, `Cab ($150)`, `Lyft ($225)`, or `Uber ($325)` with differing cop encounter modifiers, mugging protection, and heat cooling.
 - **Turf, Crew & Burner Phone**: Purchase borough fronts for daily passive income and safe houses, recruit crew (`Cipher` & `Tank`), equip sprite cosmetics (`Holo-Visor & Gold Chain`, `Chrome Cyber-Trenchcoat`), and ping Darknet tips or cool NYPD heat via the Encrypted Burner Phone.
