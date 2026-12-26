@@ -396,6 +396,10 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-1.5 mb-2">
                     <h2 class="text-sm font-semibold text-cyan-300">Street Wire &amp; Dispatch</h2>
                     <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" id="view3d-btn" onclick="ViewportEngine.toggle3D()"
+                            class="btn-cyber mono text-[12px] font-semibold bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/55 text-violet-200 px-2 py-0.5 rounded-md">
+                            View: 3D
+                        </button>
                         <button type="button" id="scene-cycle-btn" onclick="GameState.cycleSceneOverride()"
                             class="btn-cyber mono text-[12px] font-semibold bg-[#13192b] hover:bg-cyan-500/18 border border-cyan-400/45 text-cyan-200 px-2 py-0.5 rounded-md">
                             Scene: Auto
@@ -426,7 +430,7 @@
                     <button type="button" id="transit-cybercab" onclick="GameState.setTransitMode('cybercab')" class="btn-cyber rounded-lg border border-slate-700/80 py-1.5 px-1.5 font-semibold bg-[#13192b] text-yellow-300 hover:bg-slate-800 whitespace-nowrap">Cybercab ($180)</button>
                     <button type="button" id="transit-waymo" onclick="GameState.setTransitMode('waymo')" class="btn-cyber rounded-lg border border-slate-700/80 py-1.5 px-1.5 font-semibold bg-[#13192b] text-emerald-300 hover:bg-slate-800 whitespace-nowrap">Waymo ($260)</button>
                 </div>
-                <div id="borough-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[13px]"></div>
+                <div id="borough-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[12px]"></div>
             </div>
 
             <!-- Street Market -->
@@ -735,7 +739,7 @@
 
     <script>
         const GAME_VERSION = "v3.1.0";
-        const BOROUGHS = ["Bronx", "Ghetto", "Central Park", "Manhattan", "Coney Island", "Brooklyn"];
+        const BOROUGHS = ["Bronx", "Ghetto", "Central Park", "Manhattan", "Coney Island", "Brooklyn", "Jersey City", "Newark NJ"];
 
         const BOROUGH_THEMES = {
             "Bronx": { skyTop: "#050711", skyMid: "#131129", skyBot: "#26173e", accent: "#00f0ff", sign: "BX // FORDHAM RD" },
@@ -743,7 +747,9 @@
             "Central Park": { skyTop: "#03090a", skyMid: "#0a1f22", skyBot: "#11362e", accent: "#00ff66", sign: "CENTRAL PARK // N. WOODS" },
             "Manhattan": { skyTop: "#040612", skyMid: "#0d1b3a", skyBot: "#1c2e5c", accent: "#ffcc00", sign: "MIDTOWN // TIMES SQ" },
             "Coney Island": { skyTop: "#080412", skyMid: "#22103b", skyBot: "#421552", accent: "#f472b6", sign: "CONEY // BOARDWALK" },
-            "Brooklyn": { skyTop: "#050811", skyMid: "#121c31", skyBot: "#1f324d", accent: "#38bdf8", sign: "BK // FLATBUSH AVE" }
+            "Brooklyn": { skyTop: "#050811", skyMid: "#121c31", skyBot: "#1f324d", accent: "#38bdf8", sign: "BK // FLATBUSH AVE" },
+            "Jersey City": { skyTop: "#040814", skyMid: "#0f2036", skyBot: "#1b3954", accent: "#06b6d4", sign: "PATH // JOURNAL SQ" },
+            "Newark NJ": { skyTop: "#080512", skyMid: "#1e1330", skyBot: "#351c4f", accent: "#f97316", sign: "NJT // NEWARK PENN" }
         };
 
         const WEATHER_CYCLES = [
@@ -815,6 +821,8 @@
             { id: "Ghetto", name: "Queensbridge Bodega Co-op", price: 11000, dailyIncome: 1750, desc: "+$1,750/day passive + Safe House in Ghetto" },
             { id: "Central Park", name: "Parkside Espresso Cart", price: 13000, dailyIncome: 2100, desc: "+$2,100/day passive + Safe House in Central Park" },
             { id: "Brooklyn", name: "Brooklyn Corner Pizzeria", price: 15000, dailyIncome: 2500, desc: "+$2,500/day passive + Safe House in Brooklyn" },
+            { id: "Jersey City", name: "Journal Sq Juice Bar", price: 18000, dailyIncome: 3100, desc: "+$3,100/day passive + Safe House in Jersey City" },
+            { id: "Newark NJ", name: "Ironbound Bakery Front", price: 16500, dailyIncome: 2800, desc: "+$2,800/day passive + Safe House in Newark NJ" },
             { id: "Coney Island", name: "Boardwalk Arcade Front", price: 22000, dailyIncome: 3800, desc: "+$3,800/day passive + Safe House in Coney Island" },
             { id: "Manhattan", name: "Manhattan Sky Lounge", price: 35000, dailyIncome: 6200, desc: "+$6,200/day passive + Safe House in Manhattan" }
         ];
@@ -1002,7 +1010,7 @@
                 "finance-amt-slider", "finance-confirm-btn", "fps-counter", "qa-modal",
                 "qa-total", "qa-pass", "qa-fail", "qa-time", "qa-results-container", "snd-btn",
                 "burner-modal", "burner-tip-output", "turf-modal", "turf-items-list", "seed-badge",
-                "scene-cycle-btn", "holiday-cycle-btn"
+                "scene-cycle-btn", "holiday-cycle-btn", "view3d-btn"
             ];
             ids.forEach(id => { DOM[id] = document.getElementById(id); });
         }
@@ -1027,7 +1035,7 @@
                 transitMode: "subway",
                 sceneOverride: "auto",
                 holidayOverride: "auto",
-                heat: { Bronx: 0, Ghetto: 0, "Central Park": 0, Manhattan: 0, "Coney Island": 0, Brooklyn: 0 },
+                heat: { Bronx: 0, Ghetto: 0, "Central Park": 0, Manhattan: 0, "Coney Island": 0, Brooklyn: 0, "Jersey City": 0, "Newark NJ": 0 },
                 turf: [],
                 crew: [],
                 cosmetics: [],
@@ -1066,7 +1074,7 @@
                 state.transitMode = "subway";
                 state.sceneOverride = "auto";
                 state.holidayOverride = "auto";
-                state.heat = { Bronx: 0, Ghetto: 0, "Central Park": 0, Manhattan: 0, "Coney Island": 0, Brooklyn: 0 };
+                state.heat = { Bronx: 0, Ghetto: 0, "Central Park": 0, Manhattan: 0, "Coney Island": 0, Brooklyn: 0, "Jersey City": 0, "Newark NJ": 0 };
                 state.turf = [];
                 state.crew = [];
                 state.cosmetics = [];
@@ -1831,6 +1839,7 @@
                     dailySeedMode = Boolean(parsed.dailySeedMode);
                     initDefault();
                     Object.assign(state, parsed.state);
+                    BOROUGHS.forEach(b => { if (typeof state.heat[b] !== "number") state.heat[b] = 0; });
                     if (parsed.rngState) SeededRNG.restoreState(parsed.rngState);
                     state.busy = false;
                     ViewportEngine.setMode("STREET");
@@ -2421,6 +2430,100 @@
             streetCache.height = LOGICAL_H;
             const streetCtx = streetCache.getContext("2d");
             let cachedKey = "";
+            let mode3D = true;
+            let camTargetX = 0;
+            let camTargetY = 0;
+            let camX = 0;
+            let camY = 0;
+
+            function toggle3D() {
+                mode3D = !mode3D;
+                cachedKey = "";
+                buildStreetCache(GameState.raw.location);
+                const btn = DOM["view3d-btn"] || document.getElementById("view3d-btn");
+                if (btn) {
+                    btn.innerText = mode3D ? "View: 3D" : "View: 2D";
+                    btn.className = mode3D
+                        ? "btn-cyber mono text-[12px] font-semibold bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/55 text-violet-200 px-2 py-0.5 rounded-md"
+                        : "btn-cyber mono text-[12px] font-semibold bg-[#13192b] hover:bg-slate-800 border border-slate-600/80 text-slate-300 px-2 py-0.5 rounded-md";
+                }
+                return mode3D;
+            }
+
+            function setCameraTarget(nx, ny) {
+                camTargetX = Math.max(-1, Math.min(1, nx));
+                camTargetY = Math.max(-1, Math.min(1, ny));
+            }
+
+            function drawExtrude3D(c, x, y, w, h, depthScale, sideColor, roofColor) {
+                if (!mode3D) return;
+                const vpX = 400;
+                const dx = Math.max(-24, Math.min(24, (vpX - (x + w * 0.5)) * depthScale));
+                const dy = -11 * (depthScale / 0.085);
+
+                // Top Roof Plane
+                if (roofColor) {
+                    c.fillStyle = roofColor;
+                    c.beginPath();
+                    c.moveTo(x, y);
+                    c.lineTo(x + dx, y + dy);
+                    c.lineTo(x + w + dx, y + dy);
+                    c.lineTo(x + w, y);
+                    c.closePath();
+                    c.fill();
+                }
+
+                // Perspective Side Wall (left or right depending on side relative to center VP)
+                c.fillStyle = sideColor;
+                c.beginPath();
+                if (x + w * 0.5 < vpX) {
+                    c.moveTo(x + w, y);
+                    c.lineTo(x + w + dx, y + dy);
+                    c.lineTo(x + w + dx, y + h);
+                    c.lineTo(x + w, y + h);
+                } else {
+                    c.moveTo(x, y);
+                    c.lineTo(x + dx, y + dy);
+                    c.lineTo(x + dx, y + h);
+                    c.lineTo(x, y + h);
+                }
+                c.closePath();
+                c.fill();
+            }
+
+            function drawHoloBeacon3D(cx, cy, tick, accent) {
+                if (!mode3D) return;
+                const angY = prefersReducedMotion ? 0.55 : tick * 0.032;
+                const angX = 0.42;
+                const cy1 = Math.cos(angY), sy1 = Math.sin(angY);
+                const cx1 = Math.cos(angX), sx1 = Math.sin(angX);
+                const size = 11;
+                const verts = [
+                    [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+                    [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]
+                ];
+                const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+                const proj = verts.map(([vx, vy, vz]) => {
+                    const rx = vx * cy1 - vz * sy1;
+                    const rz1 = vx * sy1 + vz * cy1;
+                    const ry = vy * cx1 - rz1 * sx1;
+                    const rz = vy * sx1 + rz1 * cx1;
+                    const f = 80 / (80 - rz * size);
+                    return [cx + rx * size * f, cy + ry * size * f];
+                });
+
+                ctx.save();
+                ctx.strokeStyle = accent;
+                ctx.lineWidth = 1.4;
+                ctx.globalAlpha = 0.85;
+                ctx.beginPath();
+                edges.forEach(([a, b]) => {
+                    ctx.moveTo(proj[a][0], proj[a][1]);
+                    ctx.lineTo(proj[b][0], proj[b][1]);
+                });
+                ctx.stroke();
+                ctx.restore();
+            }
 
             const subwayCache = document.createElement("canvas");
             subwayCache.width = LOGICAL_W;
@@ -2821,6 +2924,64 @@
                     }
                     c.fillStyle = "#1e293b";
                     c.fillRect(160, 226, 480, 7);
+                } else if (borough === "Jersey City") {
+                    // Goldman Waterfront Spire + Octagonal Colgate Clock
+                    c.fillStyle = "#0b1a2d";
+                    c.fillRect(272, 26, 66, 274);
+                    c.strokeStyle = "rgba(6, 182, 212, 0.5)";
+                    c.lineWidth = 1.5;
+                    c.strokeRect(272, 26, 66, 274);
+                    c.fillStyle = "#22d3ee";
+                    c.fillRect(303, 4, 4, 22);
+                    for (let wy = 42; wy < 250; wy += 14) {
+                        c.fillStyle = "rgba(56, 189, 248, 0.28)";
+                        c.fillRect(280, wy, 50, 5);
+                    }
+                    // Iconic Glowing Colgate Clock
+                    const ccx = 468, ccy = 138;
+                    c.fillStyle = "#081221";
+                    c.beginPath();
+                    for (let i = 0; i < 8; i++) {
+                        const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+                        const px = ccx + Math.cos(a) * 32;
+                        const py = ccy + Math.sin(a) * 32;
+                        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+                    }
+                    c.closePath();
+                    c.fill();
+                    c.strokeStyle = "#f43f5e";
+                    c.lineWidth = 2.5;
+                    c.stroke();
+                    c.strokeStyle = "#facc15";
+                    c.lineWidth = 2;
+                    c.beginPath();
+                    c.moveTo(ccx, ccy); c.lineTo(ccx + 14, ccy - 10);
+                    c.moveTo(ccx, ccy); c.lineTo(ccx - 8, ccy - 16);
+                    c.stroke();
+                } else if (borough === "Newark NJ") {
+                    // Newark Penn Station Arched Facade + Prudential Arena Beacon
+                    c.fillStyle = "#191026";
+                    c.fillRect(268, 108, 186, 192);
+                    c.strokeStyle = "rgba(249, 115, 22, 0.55)";
+                    c.lineWidth = 1.8;
+                    c.strokeRect(268, 108, 186, 192);
+                    // Three Grand Station Arches
+                    [292, 344, 396].forEach(ax => {
+                        c.fillStyle = "rgba(251, 146, 60, 0.35)";
+                        c.beginPath();
+                        c.roundRect(ax, 134, 34, 58, [16, 16, 0, 0]);
+                        c.fill();
+                    });
+                    // Prudential Arena Roof Ring
+                    c.fillStyle = "#2b161b";
+                    c.beginPath();
+                    c.ellipse(512, 192, 68, 22, 0, Math.PI, 0);
+                    c.fill();
+                    c.strokeStyle = "#f97316";
+                    c.lineWidth = 2.5;
+                    c.beginPath();
+                    c.ellipse(512, 192, 68, 12, 0, 0, Math.PI * 2);
+                    c.stroke();
                 }
                 // Unused parameter lint guard
                 void bTheme;
@@ -2859,7 +3020,7 @@
 
             function getStreetCacheKey(borough, weather, holiday) {
                 const isSnow = weather.precip === "snow" || weather.precip === "blizzard" || (holiday && holiday.id === "xmas");
-                return `${borough}|${weather.isDay ? "D" : "N"}|${isSnow ? "S" : "C"}|${holiday ? holiday.id : "0"}|${weather.party || "0"}`;
+                return `${borough}|${weather.isDay ? "D" : "N"}|${isSnow ? "S" : "C"}|${holiday ? holiday.id : "0"}|${weather.party || "0"}|${mode3D ? "3D" : "2D"}`;
             }
 
             function buildStreetCache(borough) {
@@ -2935,6 +3096,11 @@
                 ];
 
                 midBuildings.forEach((b, idx) => {
+                    drawExtrude3D(
+                        c, b.x, b.y, b.w, b.h, 0.085,
+                        isDay ? "#0f172a" : "#03050a",
+                        isDay ? "#475569" : "#111827"
+                    );
                     const bGrad = c.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
                     bGrad.addColorStop(0, isDay ? "#334155" : "#0c101d");
                     bGrad.addColorStop(1, isDay ? "#1e293b" : "#060912");
@@ -2973,6 +3139,7 @@
                 drawStreetLamp(c, 526, isDay);
 
                 // MTA Subway Kiosk & Staircase (Left)
+                drawExtrude3D(c, 24, 190, 178, 110, 0.06, "#080c18", "#273549");
                 c.fillStyle = "#101626";
                 c.fillRect(24, 190, 178, 110);
                 // Top stone/metal cornice instead of full neon box
@@ -3018,6 +3185,7 @@
                 }
 
                 // Tony's 24/7 NYC Pizza Parlor (Center-Right Storefront)
+                drawExtrude3D(c, 342, 174, 170, 126, 0.06, "#140a0e", "#3b232a");
                 c.fillStyle = "#221216";
                 c.fillRect(342, 174, 170, 126);
                 c.fillStyle = "#2d1a1f";
@@ -3072,6 +3240,7 @@
                 c.fillText("SLICE", 471, 246);
 
                 // Papi's 24/7 Corner Bodega (Right)
+                drawExtrude3D(c, 552, 166, 226, 134, 0.06, "#090d19", "#283548");
                 c.fillStyle = "#141a2e";
                 c.fillRect(552, 166, 226, 134);
                 c.fillStyle = "#1e293b";
@@ -3175,20 +3344,27 @@
                     }
                 }
 
-                // Sidewalk & Concrete Slabs
+                // Sidewalk & Concrete Slabs (3D Vanishing-Point Slabs when mode3D)
                 const walkGrad = c.createLinearGradient(0, 300, 0, 370);
                 walkGrad.addColorStop(0, "#1f2639");
                 walkGrad.addColorStop(1, "#141927");
                 c.fillStyle = walkGrad;
                 c.fillRect(0, 300, LOGICAL_W, 70);
 
-                c.strokeStyle = "rgba(15, 23, 42, 0.7)";
+                c.strokeStyle = mode3D ? "rgba(34, 211, 238, 0.14)" : "rgba(15, 23, 42, 0.7)";
                 c.lineWidth = 1.5;
                 for (let sx = 40; sx < LOGICAL_W; sx += 95) {
                     c.beginPath();
                     c.moveTo(sx, 300);
-                    c.lineTo(sx - 18, 370);
+                    const dx = mode3D ? (sx - 400) * 0.14 : -18;
+                    c.lineTo(sx + dx, 370);
                     c.stroke();
+                }
+
+                // 3D Curb Step Highlight + Drop Face
+                if (mode3D) {
+                    c.fillStyle = "rgba(148, 163, 184, 0.18)";
+                    c.fillRect(0, 366, LOGICAL_W, 2);
                 }
 
                 // Manhole Grate (Steam Source)
@@ -4415,6 +4591,14 @@
                     anim.screenShake = 0;
                 }
 
+                if (mode3D && !prefersReducedMotion) {
+                    camX += (camTargetX - camX) * 0.08 * dtScale;
+                    camY += (camTargetY - camY) * 0.08 * dtScale;
+                } else {
+                    camX = 0;
+                    camY = 0;
+                }
+
                 const weather = getWeather();
                 const holiday = getHoliday();
                 const needKey = getStreetCacheKey(GameState.raw.location, weather, holiday);
@@ -4493,7 +4677,16 @@
                     if (cachedKey !== needKey) {
                         buildStreetCache(GameState.raw.location);
                     }
-                    ctx.drawImage(streetCache, 0, 0);
+                    ctx.save();
+                    if (mode3D) ctx.translate(camX * -4, camY * -2);
+                    ctx.drawImage(streetCache, -6, -4, LOGICAL_W + 12, LOGICAL_H + 8);
+                    ctx.restore();
+                    if (mode3D) {
+                        const bTheme = BOROUGH_THEMES[GameState.raw.location] || BOROUGH_THEMES["Bronx"];
+                        drawHoloBeacon3D(580 + camX * 6, 98 + camY * 3, tickCount, bTheme.accent);
+                    }
+                    ctx.save();
+                    if (mode3D) ctx.translate(camX * 5, camY * 2.5);
                     renderSteamAndRain(dtScale, weather, true, holiday);
 
                     // Mode Animations
@@ -4632,6 +4825,7 @@
                         recordPacingMark(px, facing, !prefersReducedMotion, weather);
                         drawCharacter(px, anim.playerY, "player", facing, prefersReducedMotion ? "idle" : "walk", tickCount);
                     }
+                    ctx.restore();
                 }
 
                 // Damage vignette flash
@@ -4672,6 +4866,9 @@
                 buildSubwayCache,
                 buildStreetCache,
                 invalidateCache,
+                toggle3D,
+                is3D: () => mode3D,
+                setCameraTarget,
                 getWeather,
                 getHoliday,
                 getWeatherLabel,
@@ -4814,6 +5011,12 @@
                     GameState.setTransitMode("waymo");
                     const hasWaymo = GameState.raw.transitMode === "waymo" && TRANSIT_MODES.waymo.cost === 260;
                     assert("Unit Testing", "Tesla Cybercab & Google Waymo Available Always", hasCybercab && hasWaymo, `Cybercab ($180) & Waymo ($260) active`);
+
+                    const hasNJ = BOROUGHS.includes("Jersey City") && BOROUGHS.includes("Newark NJ") && BOROUGH_THEMES["Jersey City"] && BOROUGH_THEMES["Newark NJ"] && TURF_FRONTS.some(t => t.id === "Jersey City") && TURF_FRONTS.some(t => t.id === "Newark NJ");
+                    const initial3D = ViewportEngine.is3D();
+                    const toggled2D = ViewportEngine.toggle3D();
+                    const toggledBack3D = ViewportEngine.toggle3D();
+                    assert("Unit Testing", "Jersey City & Newark NJ + 3D Canvas View", hasNJ && initial3D && !toggled2D && toggledBack3D, `8 regions + 3D Perspective toggle verified`);
                 }
 
                 // 2. INTEGRATION FLOW
@@ -4866,7 +5069,7 @@
                     const t1 = performance.now();
                     BOROUGHS.forEach(b => ViewportEngine.buildStreetCache(b));
                     const renderMs = performance.now() - t1;
-                    assert("Perf & Load", "6x Borough Skyline Cache Builds", renderMs < 100, `Completed in ${renderMs.toFixed(2)} ms`);
+                    assert("Perf & Load", "8x Borough/City 3D Skyline Cache Builds", renderMs < 200, `Built ${BOROUGHS.length} scenes in ${renderMs.toFixed(2)} ms`);
                 }
 
                 // 5. EDGE CASES
@@ -5010,6 +5213,17 @@
             if (!canvasEl) return;
             let moonTaps = 0;
             let touchStartX = 0;
+
+            canvasEl.addEventListener("pointermove", e => {
+                const rect = canvasEl.getBoundingClientRect();
+                const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+                ViewportEngine.setCameraTarget(nx, ny);
+            }, { passive: true });
+
+            canvasEl.addEventListener("pointerleave", () => {
+                ViewportEngine.setCameraTarget(0, 0);
+            }, { passive: true });
 
             canvasEl.addEventListener("click", e => {
                 const rect = canvasEl.getBoundingClientRect();
