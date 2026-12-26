@@ -418,11 +418,13 @@
                     <h2 class="text-sm font-semibold text-cyan-300">Transit &amp; Rideshare (1 Day)</h2>
                     <span id="current-borough-label" class="mono text-[13px] font-bold text-amber-300">BRONX</span>
                 </div>
-                <div role="group" aria-label="Transit mode" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mono text-xs mb-2">
+                <div role="group" aria-label="Transit mode" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 mono text-xs mb-2">
                     <button type="button" id="transit-subway" onclick="GameState.setTransitMode('subway')" class="btn-cyber rounded-lg border border-cyan-300 py-1.5 px-1.5 font-semibold bg-cyan-400 text-slate-950 whitespace-nowrap">MTA ($0)</button>
                     <button type="button" id="transit-cab" onclick="GameState.setTransitMode('cab')" class="btn-cyber rounded-lg border border-slate-700/80 py-1.5 px-1.5 font-semibold bg-[#13192b] text-amber-300 hover:bg-slate-800 whitespace-nowrap">Cab ($150)</button>
                     <button type="button" id="transit-lyft" onclick="GameState.setTransitMode('lyft')" class="btn-cyber rounded-lg border border-slate-700/80 py-1.5 px-1.5 font-semibold bg-[#13192b] text-pink-300 hover:bg-slate-800 whitespace-nowrap">Lyft ($225)</button>
                     <button type="button" id="transit-uber" onclick="GameState.setTransitMode('uber')" class="btn-cyber rounded-lg border border-slate-700/80 py-1.5 px-1.5 font-semibold bg-[#13192b] text-slate-200 hover:bg-slate-800 whitespace-nowrap">Uber ($325)</button>
+                    <button type="button" id="transit-cybercab" onclick="GameState.setTransitMode('cybercab')" class="btn-cyber rounded-lg border border-slate-700/80 py-1.5 px-1.5 font-semibold bg-[#13192b] text-yellow-300 hover:bg-slate-800 whitespace-nowrap">Cybercab ($180)</button>
+                    <button type="button" id="transit-waymo" onclick="GameState.setTransitMode('waymo')" class="btn-cyber rounded-lg border border-slate-700/80 py-1.5 px-1.5 font-semibold bg-[#13192b] text-emerald-300 hover:bg-slate-800 whitespace-nowrap">Waymo ($260)</button>
                 </div>
                 <div id="borough-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[13px]"></div>
             </div>
@@ -826,7 +828,9 @@
             subway: { id: "subway", label: "MTA Subway", cost: 0, copMult: 1.0, mugSafe: false, heatCool: 0 },
             cab: { id: "cab", label: "NYC Yellow Cab", cost: 150, copMult: 0.75, mugSafe: true, heatCool: 0 },
             lyft: { id: "lyft", label: "Lyft Pink", cost: 225, copMult: 0.55, mugSafe: true, heatCool: 1 },
-            uber: { id: "uber", label: "Uber Black", cost: 325, copMult: 0.35, mugSafe: true, heatCool: 0 }
+            uber: { id: "uber", label: "Uber Black", cost: 325, copMult: 0.35, mugSafe: true, heatCool: 0 },
+            cybercab: { id: "cybercab", label: "Tesla Cybercab", cost: 180, copMult: 0.45, mugSafe: true, heatCool: 1 },
+            waymo: { id: "waymo", label: "Google Waymo", cost: 260, copMult: 0.30, mugSafe: true, heatCool: 1 }
         };
 
         const DRIP_COSMETICS = [
@@ -1202,6 +1206,10 @@
                         btn.className = `${base} ${active ? "bg-pink-500 border-pink-400 text-white" : "bg-[#13192b] border-slate-700/80 text-pink-300 hover:bg-slate-800"}`;
                     } else if (m === "uber") {
                         btn.className = `${base} ${active ? "bg-slate-100 border-white text-slate-950" : "bg-[#13192b] border-slate-700/80 text-slate-200 hover:bg-slate-800"}`;
+                    } else if (m === "cybercab") {
+                        btn.className = `${base} ${active ? "bg-yellow-400 border-yellow-200 text-slate-950" : "bg-[#13192b] border-slate-700/80 text-yellow-300 hover:bg-slate-800"}`;
+                    } else if (m === "waymo") {
+                        btn.className = `${base} ${active ? "bg-emerald-400 border-emerald-200 text-slate-950" : "bg-[#13192b] border-slate-700/80 text-emerald-300 hover:bg-slate-800"}`;
                     }
                 });
             }
@@ -2610,7 +2618,9 @@
 
             const cars = [
                 { x: -180, y: 384, speed: 3.3, dir: 1, type: "taxi", color: "#eab308" },
-                { x: 920, y: 416, speed: 2.7, dir: -1, type: "cyber", color: "#111827" }
+                { x: 240, y: 384, speed: 2.9, dir: 1, type: "cybercab", color: "#d4af37" },
+                { x: 640, y: 416, speed: 2.5, dir: -1, type: "waymo", color: "#f8fafc" },
+                { x: 960, y: 416, speed: 3.1, dir: -1, type: "cyber", color: "#111827" }
             ];
 
             function initDPI() {
@@ -3289,7 +3299,134 @@
                 c.fillRect(0, 300, LOGICAL_W, 9);
             }
 
+            function drawAutonomousSilhouette(type, dir, scale = 1, tick = 0) {
+                ctx.save();
+                ctx.scale(dir * scale, scale);
+
+                // Underbody shadow
+                ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+                ctx.beginPath();
+                ctx.ellipse(85, 42, 88, 8, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (type === "cybercab") {
+                    // Tesla Cybercab: Champagne/Gold angular 2-door fastback wedge + front lightbar
+                    const cg = ctx.createLinearGradient(0, -10, 0, 38);
+                    cg.addColorStop(0, "#fef08a");
+                    cg.addColorStop(0.45, "#eab308");
+                    cg.addColorStop(1, "#78350f");
+                    ctx.fillStyle = cg;
+                    ctx.beginPath();
+                    ctx.moveTo(8, 36);
+                    ctx.lineTo(14, 14);
+                    ctx.lineTo(64, -10);
+                    ctx.lineTo(118, -6);
+                    ctx.lineTo(164, 14);
+                    ctx.lineTo(168, 36);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.strokeStyle = "#fde047";
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    // Sleek Canopy Glass
+                    ctx.fillStyle = "#090d16";
+                    ctx.beginPath();
+                    ctx.moveTo(42, 11);
+                    ctx.lineTo(67, -5);
+                    ctx.lineTo(116, -2);
+                    ctx.lineTo(138, 11);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Seamless Amber Front Lightbar + Taillight
+                    ctx.fillStyle = "#fef9c3";
+                    ctx.fillRect(156, 15, 11, 4);
+                    ctx.fillStyle = "#f43f5e";
+                    ctx.fillRect(8, 16, 6, 5);
+
+                    ctx.fillStyle = "#090d16";
+                    ctx.font = "bold 10px 'JetBrains Mono', monospace";
+                    ctx.fillText("CYBERCAB", 58, 27);
+                } else {
+                    // Google Waymo: Pearl White Autonomous SUV + Spinning LiDAR Dome + Side Sensors
+                    const wg = ctx.createLinearGradient(0, -12, 0, 38);
+                    wg.addColorStop(0, "#ffffff");
+                    wg.addColorStop(1, "#cbd5e1");
+                    ctx.fillStyle = wg;
+                    ctx.beginPath();
+                    ctx.moveTo(10, 36);
+                    ctx.lineTo(16, 11);
+                    ctx.lineTo(42, -9);
+                    ctx.lineTo(124, -9);
+                    ctx.lineTo(154, 12);
+                    ctx.lineTo(166, 36);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.strokeStyle = "#10b981";
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    // Tinted Windows
+                    ctx.fillStyle = "#0f172a";
+                    ctx.beginPath();
+                    ctx.moveTo(38, 10);
+                    ctx.lineTo(46, -4);
+                    ctx.lineTo(120, -4);
+                    ctx.lineTo(134, 10);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Iconic Rooftop Spinning LiDAR Turret + Sensor Pods
+                    ctx.fillStyle = "#0f172a";
+                    ctx.beginPath();
+                    ctx.roundRect(72, -19, 26, 10, 4);
+                    ctx.fill();
+                    ctx.fillStyle = (Math.floor(tick / 6) % 2 === 0) ? "#22d3ee" : "#10b981";
+                    ctx.fillRect(76, -16, 18, 4);
+                    ctx.fillStyle = "#22d3ee";
+                    ctx.fillRect(142, 10, 7, 5);
+
+                    ctx.fillStyle = "#059669";
+                    ctx.font = "bold 11px 'JetBrains Mono', monospace";
+                    ctx.fillText("WAYMO", 64, 27);
+                }
+
+                // Headlight beam + Aero Wheels
+                const beam = ctx.createLinearGradient(164, 20, 248, 20);
+                beam.addColorStop(0, type === "cybercab" ? "rgba(254, 240, 138, 0.58)" : "rgba(167, 243, 208, 0.55)");
+                beam.addColorStop(1, "rgba(224, 242, 254, 0)");
+                ctx.fillStyle = beam;
+                ctx.beginPath();
+                ctx.moveTo(164, 15);
+                ctx.lineTo(248, 3);
+                ctx.lineTo(248, 37);
+                ctx.lineTo(164, 27);
+                ctx.fill();
+
+                [36, 134].forEach(wx => {
+                    ctx.fillStyle = "#05070c";
+                    ctx.beginPath();
+                    ctx.arc(wx, 37, 13, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = type === "cybercab" ? "#facc15" : "#10b981";
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(wx, 37, 6.5, 0, Math.PI * 2);
+                    ctx.stroke();
+                });
+
+                ctx.restore();
+            }
+
             function drawVehicle(car) {
+                if (car.type === "cybercab" || car.type === "waymo") {
+                    ctx.save();
+                    ctx.translate(car.x + (car.dir < 0 ? 96 : 0), car.y - 3);
+                    drawAutonomousSilhouette(car.type, car.dir, 0.56, tickCount);
+                    ctx.restore();
+                    return;
+                }
                 ctx.save();
                 ctx.translate(car.x, car.y);
                 if (car.dir < 0) ctx.scale(-1, 1);
@@ -3741,6 +3878,13 @@
             }
 
             function drawRideshareCar(x, y, service) {
+                if (service === "cybercab" || service === "waymo") {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    drawAutonomousSilhouette(service, 1, 1, tickCount);
+                    ctx.restore();
+                    return;
+                }
                 ctx.save();
                 ctx.translate(x, y);
 
@@ -4306,7 +4450,14 @@
                     ctx.drawImage(streetCache, 0, 0);
                     renderSteamAndRain(dtScale, weather, false, holiday);
 
-                    const svcLabel = anim.rideService === "cab" ? "NYC CAB" : (anim.rideService === "lyft" ? "LYFT PINK" : "UBER BLACK");
+                    const svcMap = {
+                        cab: "NYC CAB",
+                        lyft: "LYFT PINK",
+                        uber: "UBER BLACK",
+                        cybercab: "TESLA CYBERCAB",
+                        waymo: "GOOGLE WAYMO"
+                    };
+                    const svcLabel = svcMap[anim.rideService] || "RIDESHARE";
                     anim.timer += prefersReducedMotion ? dtScale * 4 : dtScale;
 
                     if (anim.timer < 35) {
@@ -4656,6 +4807,13 @@
                     const u4 = GameState.upgradeCoat(true);
                     const furTier = getCoatTier(GameState.raw.coatMax);
                     assert("Unit Testing", "Coat Tiers (Leather -> Goose-Down -> Designer -> Fur)", u1 && u2 && u3 && u4 && GameState.raw.coatMax === 300 && furTier.id === "fur", `Final Tier: ${furTier.name} (${GameState.raw.coatMax})`);
+
+                    GameState.initDefault();
+                    GameState.setTransitMode("cybercab");
+                    const hasCybercab = GameState.raw.transitMode === "cybercab" && TRANSIT_MODES.cybercab.cost === 180;
+                    GameState.setTransitMode("waymo");
+                    const hasWaymo = GameState.raw.transitMode === "waymo" && TRANSIT_MODES.waymo.cost === 260;
+                    assert("Unit Testing", "Tesla Cybercab & Google Waymo Available Always", hasCybercab && hasWaymo, `Cybercab ($180) & Waymo ($260) active`);
                 }
 
                 // 2. INTEGRATION FLOW
