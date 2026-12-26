@@ -341,8 +341,8 @@
                 <canvas id="gameCanvas" width="800" height="450" aria-label="Live New York City street simulation viewport"></canvas>
 
                 <!-- Top-left Location Status -->
-                <div class="absolute top-3 left-3 bg-[#060911]/82 backdrop-blur-md border border-cyan-400/35 px-3 py-1 rounded-lg pointer-events-none">
-                    <span id="viewport-status" class="mono text-[13px] font-semibold text-cyan-200 tracking-tight">BRONX // STREET PATROL</span>
+                <div class="absolute top-3 left-3 max-w-[calc(100%-6.25rem)] bg-[#060911]/82 backdrop-blur-md border border-cyan-400/35 px-2.5 sm:px-3 py-1 rounded-lg pointer-events-none">
+                    <span id="viewport-status" class="block truncate mono text-[12px] sm:text-[13px] font-semibold text-cyan-200 tracking-tight">BRONX // STREET PATROL</span>
                 </div>
 
                 <!-- Top-right Frame Rate -->
@@ -393,9 +393,18 @@
 
             <!-- Street Wire & Action Log -->
             <section class="panel-surface rounded-xl p-3 flex flex-col h-44 lg:flex-1 lg:min-h-[168px]">
-                <div class="flex items-center justify-between border-b border-slate-800/80 pb-1.5 mb-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-1.5 mb-2">
                     <h2 class="text-sm font-semibold text-cyan-300">Street Wire &amp; Dispatch</h2>
-                    <span class="text-[13px] text-slate-400">Tip: tap the moon 7x</span>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" id="scene-cycle-btn" onclick="GameState.cycleSceneOverride()"
+                            class="btn-cyber mono text-[12px] font-semibold bg-[#13192b] hover:bg-cyan-500/18 border border-cyan-400/45 text-cyan-200 px-2 py-0.5 rounded-md">
+                            Scene: Auto
+                        </button>
+                        <button type="button" id="holiday-cycle-btn" onclick="GameState.cycleHolidayOverride()"
+                            class="btn-cyber mono text-[12px] font-semibold bg-[#13192b] hover:bg-amber-500/18 border border-amber-400/45 text-amber-200 px-2 py-0.5 rounded-md">
+                            Holiday: Auto
+                        </button>
+                    </div>
                 </div>
                 <div id="game-log" aria-live="polite" class="flex-1 overflow-y-auto space-y-1.5 text-[13px] mono pr-1"></div>
             </section>
@@ -435,7 +444,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[13px]">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[13px]">
                         <button type="button" onclick="UIManager.openBurnerModal()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-cyan-500/18 border border-cyan-400/55 text-cyan-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
                             <svg class="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                             <span>Burner</span>
@@ -444,6 +453,10 @@
                             <svg class="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1"/></svg>
                             <span>Turf / Crew</span>
                         </button>
+                        <button type="button" onclick="UIManager.openPizzaModal()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-orange-500/18 border border-orange-400/55 text-orange-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-orange-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 20l9-3 9 3L12 2z"/><circle cx="12" cy="12" r="1"/><circle cx="10" cy="15" r="1"/><circle cx="14" cy="15" r="1"/></svg>
+                            <span>Pizza Parlor</span>
+                        </button>
                         <button type="button" onclick="UIManager.openBodegaModal()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-emerald-500/18 border border-emerald-400/55 text-emerald-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
                             <svg class="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
                             <span>Bodega</span>
@@ -451,6 +464,10 @@
                         <button type="button" onclick="UIManager.openArmoryModal()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-rose-500/18 border border-rose-500/45 text-rose-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
                             <svg class="w-4 h-4 text-rose-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/></svg>
                             <span>Armory</span>
+                        </button>
+                        <button type="button" onclick="GameState.upgradeCoat()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-violet-500/18 border border-violet-500/45 text-violet-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-violet-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-4-3-4 2-4-2-4 3-2 6 3 2v6h14v-6l3-2-2-6z"/></svg>
+                            <span>Coat +50 ($1.5k)</span>
                         </button>
                     </div>
 
@@ -473,12 +490,8 @@
                         </button>
                     </div>
 
-                    <div class="border-t border-slate-800/80 pt-2 grid grid-cols-2 gap-2 text-[13px]">
-                        <button type="button" onclick="GameState.upgradeCoat()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-violet-500/18 border border-violet-500/45 text-violet-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
-                            <svg class="w-4 h-4 text-violet-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-4-3-4 2-4-2-4 3-2 6 3 2v6h14v-6l3-2-2-6z"/></svg>
-                            <span>Coat +50 ($1.5k)</span>
-                        </button>
-                        <button type="button" onclick="GameState.sellEverything()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-emerald-500/15 hover:bg-emerald-500/28 border border-emerald-400/60 text-emerald-200 font-bold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
+                    <div class="border-t border-slate-800/80 pt-2">
+                        <button type="button" onclick="GameState.sellEverything()" class="btn-cyber w-full min-h-[38px] whitespace-nowrap bg-emerald-500/15 hover:bg-emerald-500/28 border border-emerald-400/60 text-emerald-200 font-bold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5 text-[13px]">
                             <svg class="w-4 h-4 text-emerald-300 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                             <span>Dump All Stash</span>
                         </button>
@@ -558,6 +571,27 @@
             <div id="bodega-items-list" class="flex flex-col gap-2 max-h-72 overflow-y-auto pr-1"></div>
             <button type="button" autofocus onclick="UIManager.closeBodegaModal()" class="btn-cyber bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-[13px]">
                 Step Back Outside
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Tony's Pizza Parlor Dialog -->
+    <dialog id="pizza-modal" closedby="any" aria-labelledby="pizza-dialog-title" class="cyber-dialog max-w-md w-[calc(100%-2rem)]">
+        <div class="p-4 sm:p-5 flex flex-col gap-3.5">
+            <div class="flex items-start justify-between border-b border-slate-800/80 pb-3">
+                <div>
+                    <h1 id="pizza-dialog-title" class="text-base font-bold text-orange-400">Tony's 24/7 NYC Pizza Parlor</h1>
+                    <p class="text-[13px] text-slate-400 mt-0.5">Hot slices to restore HP &amp; garlic knots to cool NYPD Heat</p>
+                </div>
+                <button type="button" onclick="UIManager.closePizzaModal()" aria-label="Close pizza parlor dialog" class="btn-cyber text-slate-400 hover:text-white w-8 h-8 rounded-lg inline-flex items-center justify-center border border-transparent hover:border-slate-700">✕</button>
+            </div>
+            <div class="flex justify-between text-[13px] mono bg-[#080b14] p-3 rounded-lg border border-slate-800/90">
+                <div>Street Cash: <span id="pizza-cash" class="font-bold text-emerald-400">$0</span></div>
+                <div>Health: <span id="pizza-hp" class="font-bold text-amber-400">100%</span></div>
+            </div>
+            <div id="pizza-items-list" class="flex flex-col gap-2 max-h-72 overflow-y-auto pr-1"></div>
+            <button type="button" autofocus onclick="UIManager.closePizzaModal()" class="btn-cyber bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-[13px]">
+                Back to the Block
             </button>
         </div>
     </dialog>
@@ -711,10 +745,26 @@
         };
 
         const WEATHER_CYCLES = [
-            { id: "NEON_NIGHT", label: "MIDNIGHT NEON", rainCount: 38, tint: "rgba(0,0,0,0)" },
-            { id: "CYBER_STORM", label: "ACID RAINSTORM", rainCount: 95, tint: "rgba(34,211,238,0.05)" },
-            { id: "DAWN_FOG", label: "NEON DAWN FOG", rainCount: 14, tint: "rgba(245,158,11,0.07)" },
-            { id: "DUSK_HAZE", label: "CRIMSON DUSK", rainCount: 28, tint: "rgba(244,63,94,0.06)" }
+            { id: "NEON_NIGHT", label: "MIDNIGHT NEON", shortLabel: "Night", isDay: false, precip: "rain", precipCount: 28, tint: "rgba(0,0,0,0)", party: null, copMult: 1.0 },
+            { id: "DAY_CLEAR", label: "NYC DAYLIGHT", shortLabel: "Daylight", isDay: true, precip: "none", precipCount: 0, tint: "rgba(0,0,0,0)", party: null, copMult: 1.05 },
+            { id: "RAIN_STORM", label: "NEON RAINSTORM", shortLabel: "Rain", isDay: false, precip: "rain", precipCount: 105, tint: "rgba(34,211,238,0.06)", party: null, copMult: 0.90 },
+            { id: "DAY_PARTY", label: "DAY BLOCK PARTY", shortLabel: "Day Party", isDay: true, precip: "none", precipCount: 0, tint: "rgba(250,204,21,0.04)", party: "day", copMult: 0.85 },
+            { id: "SNOW_FALL", label: "WINTER SNOW", shortLabel: "Snow", isDay: false, precip: "snow", precipCount: 80, tint: "rgba(186,230,253,0.06)", party: null, copMult: 0.90 },
+            { id: "NIGHT_PARTY", label: "NIGHT STREET RAVE", shortLabel: "Night Party", isDay: false, precip: "none", precipCount: 0, tint: "rgba(244,63,94,0.06)", party: "night", copMult: 0.85 },
+            { id: "BLIZZARD", label: "ARCTIC BLIZZARD", shortLabel: "Blizzard", isDay: false, precip: "blizzard", precipCount: 165, tint: "rgba(226,232,240,0.16)", party: null, copMult: 0.72 }
+        ];
+
+        const HOLIDAY_CALENDAR = {
+            xmas: { id: "xmas", label: "XMAS // SANTA", shortLabel: "Xmas (Santa)", giftChance: 0.25 },
+            thanksgiving: { id: "thanksgiving", label: "THANKSGIVING // TURKEY", shortLabel: "Thanksgiving", giftChance: 0.20 }
+        };
+
+        const PIZZA_MENU = [
+            { id: "slice", name: "Classic NY Cheese Slice", price: 10, hp: 8, heatCool: 0, desc: "Foldable thin-crust dollar slice fresh out the deck oven" },
+            { id: "pepperoni", name: "Crispy Cup Pepperoni", price: 28, hp: 18, heatCool: 0, desc: "Charred pepperoni cups with hot honey drizzle" },
+            { id: "knots", name: "Garlic Knots & Soda", price: 45, hp: 22, heatCool: 1, desc: "+22% HP and drops local NYPD Heat by 1 star" },
+            { id: "sicilian", name: "Grandma Sicilian Square", price: 75, hp: 40, heatCool: 0, desc: "Crisp olive-oil corner slice built for marathon runs" },
+            { id: "pie", name: "20\" Block Party Pie", price: 160, hp: 75, heatCool: 1, desc: "+75% HP for the crew & cools 1 star of NYPD Heat" }
         ];
 
         const DRUGS = [
@@ -923,13 +973,15 @@
                 "current-borough-label", "borough-buttons", "market-list", "viewport-status",
                 "game-log", "encounter-modal", "encounter-desc", "btn-bribe", "gameover-modal",
                 "gameover-title", "gameover-summary", "bodega-modal", "bodega-cash", "bodega-hp",
-                "bodega-items-list", "armory-modal", "armory-items-list", "trade-modal",
+                "bodega-items-list", "pizza-modal", "pizza-cash", "pizza-hp", "pizza-items-list",
+                "armory-modal", "armory-items-list", "trade-modal",
                 "trade-modal-title", "trade-unit-price", "trade-max-avail", "trade-qty-input",
                 "trade-qty-slider", "trade-total-label", "trade-confirm-btn", "finance-modal",
                 "finance-modal-title", "fin-cash", "fin-max", "finance-amt-input",
                 "finance-amt-slider", "finance-confirm-btn", "fps-counter", "qa-modal",
                 "qa-total", "qa-pass", "qa-fail", "qa-time", "qa-results-container", "snd-btn",
-                "burner-modal", "burner-tip-output", "turf-modal", "turf-items-list", "seed-badge"
+                "burner-modal", "burner-tip-output", "turf-modal", "turf-items-list", "seed-badge",
+                "scene-cycle-btn", "holiday-cycle-btn"
             ];
             ids.forEach(id => { DOM[id] = document.getElementById(id); });
         }
@@ -952,6 +1004,8 @@
                 weapon: { name: "Fists", power: 15 },
                 location: "Bronx",
                 transitMode: "subway",
+                sceneOverride: "auto",
+                holidayOverride: "auto",
                 heat: { Bronx: 0, Ghetto: 0, "Central Park": 0, Manhattan: 0, "Coney Island": 0, Brooklyn: 0 },
                 turf: [],
                 crew: [],
@@ -989,6 +1043,8 @@
                 state.weapon = { name: "Fists", power: 15 };
                 state.location = "Bronx";
                 state.transitMode = "subway";
+                state.sceneOverride = "auto";
+                state.holidayOverride = "auto";
                 state.heat = { Bronx: 0, Ghetto: 0, "Central Park": 0, Manhattan: 0, "Coney Island": 0, Brooklyn: 0 };
                 state.turf = [];
                 state.crew = [];
@@ -1063,8 +1119,10 @@
                     seedBtn.classList.remove("cyber-god-badge");
                 }
                 ViewportEngine.resetAnim();
+                ViewportEngine.invalidateCache();
                 ViewportEngine.buildStreetCache(state.location);
                 ViewportEngine.setStatus(`${state.location.toUpperCase()} // ${ViewportEngine.getWeatherLabel()}`);
+                updateSceneButtons();
                 rollMarketPrices(true);
                 UIManager.updateUI();
                 UIManager.logMsg(`<b>Narco Wars (${GAME_VERSION})</b> ready: ${state.maxDays}-day run (${dailySeedMode ? getTodaySeedCode() : "Free Run"}) in ${state.location}.`, "text-cyan-300");
@@ -1074,6 +1132,43 @@
                 if (!TRANSIT_MODES[mode] || state.busy) return;
                 state.transitMode = mode;
                 updateTransitButtons();
+            }
+
+            function cycleSceneOverride() {
+                if (state.busy) return;
+                const order = ["auto", ...WEATHER_CYCLES.map(w => w.id)];
+                const idx = order.indexOf(state.sceneOverride || "auto");
+                state.sceneOverride = order[(idx + 1) % order.length];
+                updateSceneButtons();
+                ViewportEngine.invalidateCache();
+                ViewportEngine.buildStreetCache(state.location);
+                ViewportEngine.setStatus(`${state.location.toUpperCase()} // ${ViewportEngine.getWeatherLabel()}`);
+                UIManager.updateUI();
+            }
+
+            function cycleHolidayOverride() {
+                if (state.busy) return;
+                const order = ["auto", "xmas", "thanksgiving", "off"];
+                const idx = order.indexOf(state.holidayOverride || "auto");
+                state.holidayOverride = order[(idx + 1) % order.length];
+                updateSceneButtons();
+                ViewportEngine.invalidateCache();
+                ViewportEngine.buildStreetCache(state.location);
+                ViewportEngine.setStatus(`${state.location.toUpperCase()} // ${ViewportEngine.getWeatherLabel()}`);
+                UIManager.updateUI();
+            }
+
+            function updateSceneButtons() {
+                const sBtn = DOM["scene-cycle-btn"] || document.getElementById("scene-cycle-btn");
+                if (sBtn) {
+                    const active = WEATHER_CYCLES.find(w => w.id === state.sceneOverride);
+                    sBtn.innerText = active ? `Scene: ${active.shortLabel}` : "Scene: Auto";
+                }
+                const hBtn = DOM["holiday-cycle-btn"] || document.getElementById("holiday-cycle-btn");
+                if (hBtn) {
+                    const map = { auto: "Auto", xmas: "Xmas", thanksgiving: "Thanksgiving", off: "Off" };
+                    hBtn.innerText = `Holiday: ${map[state.holidayOverride] || "Auto"}`;
+                }
             }
 
             function updateTransitButtons() {
@@ -1173,8 +1268,29 @@
                     return;
                 }
 
+                const weather = ViewportEngine.getWeather();
+                const holiday = ViewportEngine.getHoliday();
+                if (weather && weather.party) {
+                    const pMsg = weather.party === "day"
+                        ? `<b>Day Block Party</b> in ${state.location} — live speakers pumping & lower police heat!`
+                        : `<b>Night Street Rave</b> in ${state.location} — laser skyline & heavy crowd demand!`;
+                    UIManager.logMsg(pMsg, "text-amber-300");
+                } else if (weather && weather.precip === "blizzard") {
+                    UIManager.logMsg(`<b>Arctic Blizzard</b> in ${state.location} — low visibility shields you from NYPD (-28% patrols).`, "text-cyan-300");
+                }
+                if (holiday && SeededRNG.next() < holiday.giftChance) {
+                    const bonus = holiday.id === "xmas" ? 450 : 300;
+                    state.cash += bonus;
+                    const msg = holiday.id === "xmas"
+                        ? `Santa flew over ${state.location} and dropped a festive gift sack: <b>+$${bonus}</b>!`
+                        : `Thanksgiving street feast crew tipped generously in ${state.location}: <b>+$${bonus}</b>!`;
+                    ViewportEngine.addFloatingText(`${holiday.shortLabel.toUpperCase()} +$${bonus}`, 200, 250, "#facc15");
+                    UIManager.logMsg(msg, "text-amber-300");
+                }
+
                 const localHeat = state.heat[state.location] || 0;
-                const copChance = (0.16 + (localHeat * 0.08)) * usedTransit.copMult;
+                const copMult = weather ? (weather.copMult || 1.0) : 1.0;
+                const copChance = (0.16 + (localHeat * 0.08)) * usedTransit.copMult * copMult;
                 const mugChance = usedTransit.mugSafe ? 0 : 0.16;
                 const roll = SeededRNG.next();
 
@@ -1450,21 +1566,43 @@
                 return true;
             }
 
-            function buyBodegaItem(itemId, silentAnim = false) {
-                const item = BODEGA_MENU.find(i => i.id === itemId);
-                if (!item || state.cash < item.price || state.hp >= 100) return false;
+            function buyFoodItem(shopType, itemId, silentAnim = false) {
+                const menu = shopType === "pizza" ? PIZZA_MENU : BODEGA_MENU;
+                const item = menu.find(i => i.id === itemId);
+                const localHeat = state.heat[state.location] || 0;
+                const canCoolHeat = Boolean(item && item.heatCool && localHeat > 0);
+                if (!item || state.cash < item.price || (state.hp >= 100 && !canCoolHeat)) return false;
+
                 state.cash -= item.price;
                 state.hp = Math.min(100, state.hp + item.hp);
+                if (canCoolHeat) {
+                    state.heat[state.location] = Math.max(0, localHeat - item.heatCool);
+                }
 
                 if (!silentAnim) {
-                    UIManager.closeBodegaModal();
+                    if (shopType === "pizza") {
+                        UIManager.closePizzaModal();
+                        ViewportEngine.startPizzaAnim(item.id);
+                        ViewportEngine.addFloatingText(`+${item.hp}% HP (${item.name})`, 360, 265, "#fb923c");
+                        UIManager.logMsg(`Grabbed <b>${item.name}</b> at Tony's Pizza (+${item.hp}% HP${canCoolHeat ? `, -${item.heatCool} Heat` : ""} -> ${state.hp}%).`, "text-orange-300");
+                    } else {
+                        UIManager.closeBodegaModal();
+                        ViewportEngine.startBodegaAnim(item.id);
+                        ViewportEngine.addFloatingText(`+${item.hp}% HP (${item.name})`, 460, 265, "#10b981");
+                        UIManager.logMsg(`Consumed <b>${item.name}</b> (+${item.hp}% HP -> ${state.hp}%).`, "text-emerald-400");
+                    }
                     state.busy = true;
-                    ViewportEngine.startBodegaAnim(item.id);
-                    ViewportEngine.addFloatingText(`+${item.hp}% HP (${item.name})`, 460, 265, "#10b981");
-                    UIManager.logMsg(`Consumed <b>${item.name}</b> (+${item.hp}% HP -> ${state.hp}%).`, "text-emerald-400");
                 }
                 UIManager.updateUI();
                 return true;
+            }
+
+            function buyBodegaItem(itemId, silentAnim = false) {
+                return buyFoodItem("bodega", itemId, silentAnim);
+            }
+
+            function buyPizzaItem(itemId, silentAnim = false) {
+                return buyFoodItem("pizza", itemId, silentAnim);
             }
 
             function buyArmoryItem(itemId, silent = false) {
@@ -1678,6 +1816,9 @@
                         DOM["seed-badge"].innerText = state.cyberGodMode ? "Quantum Mode" : (dailySeedMode ? getTodaySeedCode() : "Free Run");
                     }
                     updateTransitButtons();
+                    updateSceneButtons();
+                    ViewportEngine.invalidateCache();
+                    ViewportEngine.buildStreetCache(state.location);
                     ViewportEngine.setStatus(`${state.location.toUpperCase()} // ${ViewportEngine.getWeatherLabel()}`);
                     UIManager.updateUI();
                     UIManager.logMsg(`Resumed campaign on <b>Day ${state.day}/${state.maxDays}</b>.`, "text-amber-300");
@@ -1695,6 +1836,9 @@
                 setDuration,
                 setTransitMode,
                 updateTransitButtons,
+                cycleSceneOverride,
+                cycleHolidayOverride,
+                updateSceneButtons,
                 toggleDailySeed,
                 resetGame,
                 travelTo,
@@ -1705,6 +1849,7 @@
                 sellEverything,
                 executeFinanceAction,
                 buyBodegaItem,
+                buyPizzaItem,
                 buyArmoryItem,
                 buyTurfItem,
                 hireCrewItem,
@@ -1732,6 +1877,7 @@
         window.sellEverything = GameState.sellEverything;
         window.executeFinanceAction = GameState.executeFinanceAction;
         window.buyBodegaItem = GameState.buyBodegaItem;
+        window.buyPizzaItem = GameState.buyPizzaItem;
         window.buyArmoryItem = GameState.buyArmoryItem;
         window.upgradeCoat = GameState.upgradeCoat;
 
@@ -1867,6 +2013,7 @@
             function updateUI() {
                 updateHUD();
                 GameState.updateTransitButtons();
+                GameState.updateSceneButtons();
                 renderBoroughs();
                 renderMarket();
                 GameState.save();
@@ -2104,33 +2251,55 @@
                 GameState.executeFinanceAction(mode, amt);
             }
 
-            // Bodega & Armory Modals
-            function openBodegaModal() {
+            // Bodega, Pizza Parlor & Armory Modals
+            function openFoodModal(shopType) {
                 if (GameState.raw.busy) return;
                 const s = GameState.raw;
-                DOM["bodega-cash"].innerText = `$${s.cash.toLocaleString()}`;
-                DOM["bodega-hp"].innerText = `${s.hp}%`;
-                DOM["bodega-items-list"].innerHTML = BODEGA_MENU.map(item => {
-                    const disabled = s.cash < item.price || s.hp >= 100;
+                const isPizza = shopType === "pizza";
+                const prefix = isPizza ? "pizza" : "bodega";
+                const menu = isPizza ? PIZZA_MENU : BODEGA_MENU;
+                const localHeat = s.heat[s.location] || 0;
+                const buyFn = isPizza ? "buyPizzaItem" : "buyBodegaItem";
+                const btnColor = isPizza ? "bg-orange-400 hover:bg-orange-300" : "bg-emerald-400 hover:bg-emerald-300";
+
+                DOM[`${prefix}-cash`].innerText = `$${s.cash.toLocaleString()}`;
+                DOM[`${prefix}-hp`].innerText = `${s.hp}%`;
+                DOM[`${prefix}-items-list`].innerHTML = menu.map(item => {
+                    const canCoolHeat = Boolean(item.heatCool && localHeat > 0);
+                    const disabled = s.cash < item.price || (s.hp >= 100 && !canCoolHeat);
+                    const heatTag = item.heatCool ? ` <span class="mono text-[13px] text-cyan-300">-${item.heatCool} Heat</span>` : "";
                     return `
                         <div class="bg-[#0d1322] border border-slate-800/90 p-3 rounded-xl flex items-center justify-between gap-3">
                             <div>
-                                <div class="text-sm font-semibold text-white">${item.name} <span class="mono text-[13px] text-emerald-400">+${item.hp}% HP</span></div>
+                                <div class="text-sm font-semibold text-white">${item.name} <span class="mono text-[13px] text-emerald-400">+${item.hp}% HP</span>${heatTag}</div>
                                 <div class="text-[13px] text-slate-400 mt-0.5">${item.desc}</div>
                             </div>
-                            <button type="button" onclick="GameState.buyBodegaItem('${item.id}')" ${disabled ? "disabled" : ""}
-                                class="btn-cyber min-h-[36px] bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold px-3.5 py-1.5 rounded-lg mono text-[13px] shrink-0">
+                            <button type="button" onclick="GameState.${buyFn}('${item.id}')" ${disabled ? "disabled" : ""}
+                                class="btn-cyber min-h-[36px] ${btnColor} text-slate-950 font-bold px-3.5 py-1.5 rounded-lg mono text-[13px] shrink-0">
                                 $${item.price}
                             </button>
                         </div>
                     `;
                 }).join("");
-                const dlg = DOM["bodega-modal"];
+                const dlg = DOM[`${prefix}-modal`];
                 if (dlg && typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+            }
+
+            function openBodegaModal() {
+                openFoodModal("bodega");
             }
 
             function closeBodegaModal() {
                 const dlg = DOM["bodega-modal"];
+                if (dlg && dlg.open) dlg.close();
+            }
+
+            function openPizzaModal() {
+                openFoodModal("pizza");
+            }
+
+            function closePizzaModal() {
+                const dlg = DOM["pizza-modal"];
                 if (dlg && dlg.open) dlg.close();
             }
 
@@ -2183,6 +2352,8 @@
                 confirmFinanceModal,
                 openBodegaModal,
                 closeBodegaModal,
+                openPizzaModal,
+                closePizzaModal,
                 openArmoryModal,
                 closeArmoryModal
             };
@@ -2197,6 +2368,8 @@
         window.closeFinanceModal = UIManager.closeFinanceModal;
         window.openBodegaModal = UIManager.openBodegaModal;
         window.closeBodegaModal = UIManager.closeBodegaModal;
+        window.openPizzaModal = UIManager.openPizzaModal;
+        window.closePizzaModal = UIManager.closePizzaModal;
         window.openArmoryModal = UIManager.openArmoryModal;
         window.closeArmoryModal = UIManager.closeArmoryModal;
         window.openBurnerModal = UIManager.openBurnerModal;
@@ -2215,7 +2388,7 @@
             streetCache.width = LOGICAL_W;
             streetCache.height = LOGICAL_H;
             const streetCtx = streetCache.getContext("2d");
-            let cachedBorough = "";
+            let cachedKey = "";
 
             const subwayCache = document.createElement("canvas");
             subwayCache.width = LOGICAL_W;
@@ -2242,11 +2415,19 @@
                 screenShake: 0
             };
 
-            const rain = Array.from({ length: 100 }, () => ({
+            const precipPool = Array.from({ length: 165 }, (_, i) => ({
                 x: Math.random() * 800,
                 y: Math.random() * 450,
                 len: 11 + Math.random() * 14,
-                speed: 8.5 + Math.random() * 5.5
+                r: 1.5 + (i % 3) * 0.9,
+                speed: 7.5 + Math.random() * 5.5
+            }));
+
+            const confettiPool = Array.from({ length: 28 }, (_, i) => ({
+                x: 160 + (i * 23) % 520,
+                y: 80 + (i * 37) % 240,
+                vy: 0.7 + (i % 4) * 0.3,
+                color: ["#22d3ee", "#facc15", "#f43f5e", "#10b981", "#a78bfa"][i % 5]
             }));
 
             const drones = [
@@ -2255,13 +2436,39 @@
             ];
 
             function getWeather() {
+                const ov = (typeof GameState !== "undefined" && GameState.raw && GameState.raw.sceneOverride) || "auto";
+                if (ov !== "auto") {
+                    const matched = WEATHER_CYCLES.find(w => w.id === ov);
+                    if (matched) return matched;
+                }
                 const day = (typeof GameState !== "undefined" && GameState.raw && GameState.raw.day) ? GameState.raw.day : 1;
-                const idx = Math.floor((day - 1) / 2) % WEATHER_CYCLES.length;
+                const idx = (day - 1) % WEATHER_CYCLES.length;
                 return WEATHER_CYCLES[idx];
             }
 
+            function getHoliday() {
+                const ov = (typeof GameState !== "undefined" && GameState.raw && GameState.raw.holidayOverride) || "auto";
+                if (ov === "off") return null;
+                if (ov === "xmas" || ov === "thanksgiving") return HOLIDAY_CALENDAR[ov];
+                const now = new Date();
+                const m = now.getMonth() + 1;
+                const d = now.getDate();
+                if (m === 12 && d >= 18 && d <= 27) return HOLIDAY_CALENDAR.xmas;
+                if (m === 11 && d >= 20 && d <= 30) return HOLIDAY_CALENDAR.thanksgiving;
+                const gameDay = (typeof GameState !== "undefined" && GameState.raw && GameState.raw.day) ? GameState.raw.day : 1;
+                if (gameDay % 5 === 0) return HOLIDAY_CALENDAR.thanksgiving;
+                if (gameDay % 7 === 0) return HOLIDAY_CALENDAR.xmas;
+                return null;
+            }
+
             function getWeatherLabel() {
-                return getWeather().label;
+                const w = getWeather();
+                const h = getHoliday();
+                return h ? `${w.label} · ${h.label}` : w.label;
+            }
+
+            function invalidateCache() {
+                cachedKey = "";
             }
 
             const steam = Array.from({ length: 16 }, (_, idx) => ({
@@ -2480,7 +2687,7 @@
                 void bTheme;
             }
 
-            function drawStreetLamp(c, lx) {
+            function drawStreetLamp(c, lx, isDay) {
                 c.fillStyle = "#1e293b";
                 c.fillRect(lx - 2, 168, 4, 132);
                 c.beginPath();
@@ -2490,58 +2697,83 @@
                 c.lineWidth = 3;
                 c.stroke();
 
-                const glow = c.createRadialGradient(lx + 20, 168, 2, lx + 20, 225, 86);
-                glow.addColorStop(0, "rgba(253, 224, 71, 0.42)");
-                glow.addColorStop(0.35, "rgba(253, 224, 71, 0.12)");
-                glow.addColorStop(1, "rgba(253, 224, 71, 0)");
-                c.fillStyle = glow;
-                c.beginPath();
-                c.moveTo(lx + 16, 166);
-                c.lineTo(lx - 38, 300);
-                c.lineTo(lx + 78, 300);
-                c.lineTo(lx + 24, 166);
-                c.closePath();
-                c.fill();
+                if (!isDay) {
+                    const glow = c.createRadialGradient(lx + 20, 168, 2, lx + 20, 225, 86);
+                    glow.addColorStop(0, "rgba(253, 224, 71, 0.42)");
+                    glow.addColorStop(0.35, "rgba(253, 224, 71, 0.12)");
+                    glow.addColorStop(1, "rgba(253, 224, 71, 0)");
+                    c.fillStyle = glow;
+                    c.beginPath();
+                    c.moveTo(lx + 16, 166);
+                    c.lineTo(lx - 38, 300);
+                    c.lineTo(lx + 78, 300);
+                    c.lineTo(lx + 24, 166);
+                    c.closePath();
+                    c.fill();
+                }
 
-                c.fillStyle = "#fef08a";
+                c.fillStyle = isDay ? "#94a3b8" : "#fef08a";
                 c.beginPath();
                 c.arc(lx + 20, 166, 3.5, 0, Math.PI * 2);
                 c.fill();
             }
 
+            function getStreetCacheKey(borough, weather, holiday) {
+                const isSnow = weather.precip === "snow" || weather.precip === "blizzard" || (holiday && holiday.id === "xmas");
+                return `${borough}|${weather.isDay ? "D" : "N"}|${isSnow ? "S" : "C"}|${holiday ? holiday.id : "0"}|${weather.party || "0"}`;
+            }
+
             function buildStreetCache(borough) {
-                cachedBorough = borough;
+                const weather = getWeather();
+                const holiday = getHoliday();
+                cachedKey = getStreetCacheKey(borough, weather, holiday);
+                const isDay = Boolean(weather.isDay);
+                const isSnowy = weather.precip === "snow" || weather.precip === "blizzard" || (holiday && holiday.id === "xmas");
                 const bTheme = BOROUGH_THEMES[borough] || BOROUGH_THEMES["Bronx"];
                 const c = streetCtx;
 
-                // Night Sky Gradient
+                // Sky Gradient (Daylight vs Cyber Night)
                 const sky = c.createLinearGradient(0, 0, 0, 300);
-                sky.addColorStop(0, bTheme.skyTop);
-                sky.addColorStop(0.55, bTheme.skyMid);
-                sky.addColorStop(1, bTheme.skyBot);
+                if (isDay) {
+                    sky.addColorStop(0, "#0369a1");
+                    sky.addColorStop(0.55, "#38bdf8");
+                    sky.addColorStop(1, "#bae6fd");
+                } else {
+                    sky.addColorStop(0, bTheme.skyTop);
+                    sky.addColorStop(0.55, bTheme.skyMid);
+                    sky.addColorStop(1, bTheme.skyBot);
+                }
                 c.fillStyle = sky;
                 c.fillRect(0, 0, LOGICAL_W, 300);
 
-                // Subtle stars
-                c.fillStyle = "rgba(226, 232, 240, 0.45)";
-                for (let s = 0; s < 28; s++) {
-                    const sx = (s * 97 + 43) % LOGICAL_W;
-                    const sy = (s * 53 + 17) % 130;
-                    c.fillRect(sx, sy, s % 3 === 0 ? 2 : 1, s % 3 === 0 ? 2 : 1);
+                if (!isDay) {
+                    // Subtle stars
+                    c.fillStyle = "rgba(226, 232, 240, 0.45)";
+                    for (let s = 0; s < 28; s++) {
+                        const sx = (s * 97 + 43) % LOGICAL_W;
+                        const sy = (s * 53 + 17) % 130;
+                        c.fillRect(sx, sy, s % 3 === 0 ? 2 : 1, s % 3 === 0 ? 2 : 1);
+                    }
                 }
 
-                // Moon & atmospheric bloom
-                const moonGlow = c.createRadialGradient(675, 58, 10, 675, 58, 88);
-                moonGlow.addColorStop(0, "rgba(241, 245, 249, 0.95)");
-                moonGlow.addColorStop(0.22, "rgba(34, 211, 238, 0.25)");
-                moonGlow.addColorStop(1, "rgba(34, 211, 238, 0)");
-                c.fillStyle = moonGlow;
+                // Sun or Moon at (675, 58)
+                const orbGlow = c.createRadialGradient(675, 58, 10, 675, 58, 88);
+                if (isDay) {
+                    orbGlow.addColorStop(0, "rgba(254, 240, 138, 0.98)");
+                    orbGlow.addColorStop(0.32, "rgba(251, 191, 36, 0.35)");
+                    orbGlow.addColorStop(1, "rgba(251, 191, 36, 0)");
+                } else {
+                    orbGlow.addColorStop(0, "rgba(241, 245, 249, 0.95)");
+                    orbGlow.addColorStop(0.22, holiday && holiday.id === "thanksgiving" ? "rgba(245, 158, 11, 0.3)" : "rgba(34, 211, 238, 0.25)");
+                    orbGlow.addColorStop(1, "rgba(34, 211, 238, 0)");
+                }
+                c.fillStyle = orbGlow;
                 c.beginPath();
                 c.arc(675, 58, 88, 0, Math.PI * 2);
                 c.fill();
-                c.fillStyle = "#f8fafc";
+                c.fillStyle = isDay ? "#fde047" : "#f8fafc";
                 c.beginPath();
-                c.arc(675, 58, 17, 0, Math.PI * 2);
+                c.arc(675, 58, isDay ? 19 : 17, 0, Math.PI * 2);
                 c.fill();
 
                 // Far Skyline Silhouettes
@@ -2550,7 +2782,7 @@
                     [215, 50, 95, 250], [315, 80, 80, 220], [405, 42, 110, 258],
                     [520, 75, 90, 225], [615, 58, 105, 242], [725, 85, 80, 215]
                 ];
-                c.fillStyle = "#060811";
+                c.fillStyle = isDay ? "#1e3a5f" : "#060811";
                 farBuildings.forEach(b => c.fillRect(b[0], b[1], b[2], b[3]));
 
                 // Midground Buildings
@@ -2565,12 +2797,12 @@
 
                 midBuildings.forEach((b, idx) => {
                     const bGrad = c.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
-                    bGrad.addColorStop(0, "#0c101d");
-                    bGrad.addColorStop(1, "#060912");
+                    bGrad.addColorStop(0, isDay ? "#334155" : "#0c101d");
+                    bGrad.addColorStop(1, isDay ? "#1e293b" : "#060912");
                     c.fillStyle = bGrad;
                     c.fillRect(b.x, b.y, b.w, b.h);
 
-                    c.strokeStyle = "rgba(148, 163, 184, 0.14)";
+                    c.strokeStyle = isDay ? "rgba(255, 255, 255, 0.16)" : "rgba(148, 163, 184, 0.14)";
                     c.lineWidth = 1;
                     c.strokeRect(b.x, b.y, b.w, b.h);
 
@@ -2578,9 +2810,9 @@
                         for (let wx = b.x + 10; wx < b.x + b.w - 14; wx += 17) {
                             const seed = (wx * 13 + wy * 7 + idx * 5) % 11;
                             if (seed > 4) {
-                                c.fillStyle = seed === 9
-                                    ? "rgba(250, 204, 21, 0.42)"
-                                    : (idx % 2 === 0 ? "rgba(34, 211, 238, 0.22)" : "rgba(244, 63, 94, 0.2)");
+                                c.fillStyle = isDay
+                                    ? "rgba(186, 230, 253, 0.42)"
+                                    : (seed === 9 ? "rgba(250, 204, 21, 0.42)" : (idx % 2 === 0 ? "rgba(34, 211, 238, 0.22)" : "rgba(244, 63, 94, 0.2)"));
                                 c.fillRect(wx, wy, 8, 11);
                             }
                         }
@@ -2593,13 +2825,13 @@
                 // Horizon city mist
                 const mist = c.createLinearGradient(0, 240, 0, 300);
                 mist.addColorStop(0, "rgba(15, 23, 42, 0)");
-                mist.addColorStop(1, "rgba(15, 23, 42, 0.55)");
+                mist.addColorStop(1, isDay ? "rgba(186, 230, 253, 0.35)" : "rgba(15, 23, 42, 0.55)");
                 c.fillStyle = mist;
                 c.fillRect(0, 240, LOGICAL_W, 60);
 
                 // Streetlamps
-                drawStreetLamp(c, 224);
-                drawStreetLamp(c, 502);
+                drawStreetLamp(c, 224, isDay);
+                drawStreetLamp(c, 526, isDay);
 
                 // MTA Subway Kiosk & Staircase (Left)
                 c.fillStyle = "#101626";
@@ -2645,6 +2877,60 @@
                     c.fillStyle = `rgba(30, 41, 59, ${0.45 - st * 0.08})`;
                     c.fillRect(48 + st * 4, 240 + st * 11, 130 - st * 8, 5);
                 }
+
+                // Tony's 24/7 NYC Pizza Parlor (Center-Right Storefront)
+                c.fillStyle = "#221216";
+                c.fillRect(342, 174, 170, 126);
+                c.fillStyle = "#2d1a1f";
+                c.fillRect(338, 170, 178, 6);
+                c.fillStyle = "#fb923c";
+                c.fillRect(342, 174, 170, 2);
+
+                // Pizza Sign Header
+                c.fillStyle = "#09070b";
+                c.fillRect(350, 181, 154, 22);
+                c.strokeStyle = "rgba(251, 146, 60, 0.65)";
+                c.lineWidth = 1;
+                c.strokeRect(350, 181, 154, 22);
+                c.fillStyle = "#fb923c";
+                c.font = "bold 11px 'JetBrains Mono', monospace";
+                c.fillText("TONY'S PIZZA // $1", 358, 196);
+
+                // Tricolor Italian Awning
+                const pCols = ["#16a34a", "#f8fafc", "#dc2626"];
+                for (let px = 338, pi = 0; px < 514; px += 16, pi++) {
+                    c.fillStyle = pCols[pi % 3];
+                    c.fillRect(px, 206, 16, 16);
+                }
+
+                // Warm Pizza Window + Neon Slice Emblem
+                c.fillStyle = "rgba(251, 146, 60, 0.24)";
+                c.fillRect(354, 228, 102, 54);
+                c.strokeStyle = "#f97316";
+                c.strokeRect(354, 228, 102, 54);
+                c.fillStyle = "#facc15";
+                c.beginPath();
+                c.moveTo(405, 236);
+                c.lineTo(391, 268);
+                c.lineTo(419, 268);
+                c.closePath();
+                c.fill();
+                c.fillStyle = "#dc2626";
+                c.fillRect(390, 265, 30, 4);
+                c.fillStyle = "#e11d48";
+                c.beginPath();
+                c.arc(402, 253, 2.2, 0, Math.PI * 2);
+                c.arc(409, 259, 2.2, 0, Math.PI * 2);
+                c.fill();
+
+                // Parlor Door
+                c.fillStyle = "#0a0e1a";
+                c.fillRect(466, 228, 38, 72);
+                c.strokeStyle = "rgba(251, 146, 60, 0.65)";
+                c.strokeRect(466, 228, 38, 72);
+                c.fillStyle = "#fdba74";
+                c.font = "bold 9px 'JetBrains Mono', monospace";
+                c.fillText("SLICE", 471, 246);
 
                 // Papi's 24/7 Corner Bodega (Right)
                 c.fillStyle = "#141a2e";
@@ -2694,6 +2980,62 @@
                 c.fillStyle = "#10b981";
                 c.fillText("OPEN", 722, 248);
 
+                // Seasonal Snowdrifts & Holiday String Lights / Party Bunting
+                if (isSnowy) {
+                    c.fillStyle = "#e2e8f0";
+                    c.beginPath();
+                    c.roundRect(20, 182, 186, 6, 3);
+                    c.roundRect(338, 167, 178, 5, 3);
+                    c.roundRect(548, 159, 234, 6, 3);
+                    c.fill();
+                }
+
+                if (holiday && holiday.id === "xmas") {
+                    const bulbCols = ["#f43f5e", "#10b981", "#facc15", "#22d3ee"];
+                    for (let lx = 26, bi = 0; lx <= 198; lx += 18, bi++) {
+                        c.fillStyle = bulbCols[bi % 4];
+                        c.beginPath();
+                        c.arc(lx, 192, 2.8, 0, Math.PI * 2);
+                        c.fill();
+                    }
+                    for (let lx = 346, bi = 0; lx <= 506; lx += 18, bi++) {
+                        c.fillStyle = bulbCols[bi % 4];
+                        c.beginPath();
+                        c.arc(lx, 176, 2.8, 0, Math.PI * 2);
+                        c.fill();
+                    }
+                    for (let lx = 556, bi = 0; lx <= 772; lx += 18, bi++) {
+                        c.fillStyle = bulbCols[bi % 4];
+                        c.beginPath();
+                        c.arc(lx, 168, 2.8, 0, Math.PI * 2);
+                        c.fill();
+                    }
+                } else if (holiday && holiday.id === "thanksgiving") {
+                    const fallCols = ["#f59e0b", "#ea580c", "#b45309", "#facc15"];
+                    for (let bx = 230, fi = 0; bx < 520; bx += 22, fi++) {
+                        c.fillStyle = fallCols[fi % 4];
+                        c.beginPath();
+                        c.moveTo(bx, 176);
+                        c.lineTo(bx + 18, 176);
+                        c.lineTo(bx + 9, 190);
+                        c.closePath();
+                        c.fill();
+                    }
+                }
+
+                if (weather.party === "day") {
+                    const pCols2 = ["#22d3ee", "#facc15", "#f43f5e", "#10b981"];
+                    for (let fx = 236, fi = 0; fx < 522; fx += 20, fi++) {
+                        c.fillStyle = pCols2[fi % 4];
+                        c.beginPath();
+                        c.moveTo(fx, 158);
+                        c.lineTo(fx + 14, 158);
+                        c.lineTo(fx + 7, 171);
+                        c.closePath();
+                        c.fill();
+                    }
+                }
+
                 // Sidewalk & Concrete Slabs
                 const walkGrad = c.createLinearGradient(0, 300, 0, 370);
                 walkGrad.addColorStop(0, "#1f2639");
@@ -2731,11 +3073,12 @@
                 c.fillStyle = roadGrad;
                 c.fillRect(0, 373, LOGICAL_W, 77);
 
-                // Wet Pavement Specular Reflections from Subway, Lamps & Bodega
+                // Wet Pavement Specular Reflections from Subway, Lamps, Pizza Parlor & Bodega
                 const refls = [
                     { x: 42, w: 34, col: "rgba(16, 185, 129, 0.14)" },
                     { x: 244, w: 48, col: "rgba(253, 224, 71, 0.11)" },
-                    { x: 522, w: 48, col: "rgba(253, 224, 71, 0.11)" },
+                    { x: 410, w: 72, col: "rgba(251, 146, 60, 0.15)" },
+                    { x: 546, w: 48, col: "rgba(253, 224, 71, 0.11)" },
                     { x: 632, w: 96, col: "rgba(251, 191, 36, 0.14)" }
                 ];
                 refls.forEach(rf => {
@@ -2745,6 +3088,12 @@
                     c.fillStyle = rg;
                     c.fillRect(rf.x - rf.w / 2, 373, rf.w, 72);
                 });
+
+                // Snow curb trim when winter weather active
+                if (isSnowy) {
+                    c.fillStyle = "rgba(226, 232, 240, 0.65)";
+                    c.fillRect(0, 366, LOGICAL_W, 3);
+                }
 
                 // Dashed Yellow Road Line
                 c.fillStyle = "rgba(234, 179, 8, 0.85)";
@@ -3328,9 +3677,37 @@
                 ctx.restore();
             }
 
-            function drawBodegaSnackIcon(itemId, x, y) {
+            function drawFoodSnackIcon(itemId, x, y, shopType = "bodega") {
                 ctx.save();
                 ctx.translate(x, y);
+                if (shopType === "pizza") {
+                    ctx.fillStyle = "rgba(249, 115, 22, 0.25)";
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 17, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = "#fb923c";
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    // Triangular slice
+                    ctx.fillStyle = "#facc15";
+                    ctx.beginPath();
+                    ctx.moveTo(0, -10);
+                    ctx.lineTo(-9, 8);
+                    ctx.lineTo(9, 8);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.fillStyle = "#d97706";
+                    ctx.fillRect(-10, 6, 20, 3.5);
+                    ctx.fillStyle = "#dc2626";
+                    ctx.beginPath();
+                    ctx.arc(-2, 1, 2, 0, Math.PI * 2);
+                    ctx.arc(3, 3, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                    return;
+                }
+
                 ctx.fillStyle = "rgba(16, 185, 129, 0.2)";
                 ctx.beginPath();
                 ctx.arc(0, 0, 16, 0, Math.PI * 2);
@@ -3349,7 +3726,6 @@
                     ctx.fillRect(-3, -7, 6, 14);
                     ctx.fillRect(-7, -3, 14, 6);
                 } else {
-                    // Hero / BEC sandwich
                     ctx.fillStyle = "#f59e0b";
                     ctx.beginPath();
                     ctx.roundRect(-8, -5, 16, 10, 4);
@@ -3358,12 +3734,216 @@
                 ctx.restore();
             }
 
+            function drawSantaSleigh(tick) {
+                const sx = prefersReducedMotion ? 360 : (((tick * 1.45) % 980) - 120);
+                const sy = prefersReducedMotion ? 58 : (56 + Math.sin(tick * 0.06) * 5);
+                ctx.save();
+                ctx.translate(sx, sy);
+
+                // Sparkle trail
+                ctx.fillStyle = "rgba(250, 204, 21, 0.7)";
+                for (let t = 0; t < 4; t++) {
+                    ctx.fillRect(-16 - t * 11, 8 + ((t % 2) * 4), 3, 3);
+                }
+
+                // Golden Sleigh Runners & Red Sleigh
+                ctx.strokeStyle = "#facc15";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(-8, 18);
+                ctx.lineTo(30, 18);
+                ctx.quadraticCurveTo(38, 18, 38, 11);
+                ctx.stroke();
+
+                ctx.fillStyle = "#dc2626";
+                ctx.beginPath();
+                ctx.roundRect(-4, 4, 34, 13, 4);
+                ctx.fill();
+
+                // Gift Sack + Santa
+                ctx.fillStyle = "#92400e";
+                ctx.beginPath();
+                ctx.arc(4, 2, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "#dc2626";
+                ctx.fillRect(14, -4, 10, 11);
+                ctx.fillStyle = "#fde68a";
+                ctx.beginPath();
+                ctx.arc(19, -7, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                // Beard & Hat
+                ctx.fillStyle = "#f8fafc";
+                ctx.fillRect(16, -6, 6, 4);
+                ctx.fillStyle = "#dc2626";
+                ctx.beginPath();
+                ctx.moveTo(14, -10);
+                ctx.lineTo(24, -10);
+                ctx.lineTo(19, -17);
+                ctx.closePath();
+                ctx.fill();
+
+                // Reins + Two Reindeer
+                ctx.strokeStyle = "rgba(250, 204, 21, 0.75)";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(29, 7);
+                ctx.lineTo(78, 7);
+                ctx.stroke();
+
+                [48, 74].forEach((rx, idx) => {
+                    const gallop = prefersReducedMotion ? 0 : Math.sin(tick * 0.25 + idx) * 2.5;
+                    ctx.fillStyle = "#78350f";
+                    ctx.fillRect(rx - 8, 5 + gallop, 14, 7);
+                    ctx.fillRect(rx + 2, -2 + gallop, 5, 8);
+                    ctx.strokeStyle = "#fde68a";
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(rx + 5, -2 + gallop);
+                    ctx.lineTo(rx + 8, -7 + gallop);
+                    ctx.stroke();
+                    if (idx === 1) {
+                        // Rudolph Red Nose
+                        ctx.fillStyle = "#f43f5e";
+                        ctx.beginPath();
+                        ctx.arc(rx + 8, 1 + gallop, 2.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+                ctx.restore();
+            }
+
+            function drawTurkey(tick) {
+                const walkOffset = prefersReducedMotion ? 0 : Math.sin(tick * 0.025) * 40;
+                const facing = prefersReducedMotion ? 1 : (Math.cos(tick * 0.025) >= 0 ? 1 : -1);
+                const tx = 295 + walkOffset;
+                const ty = 354;
+                const bob = prefersReducedMotion ? 0 : Math.abs(Math.sin(tick * 0.16)) * 2.5;
+
+                ctx.save();
+                ctx.translate(tx, ty - bob);
+                if (facing < 0) ctx.scale(-1, 1);
+
+                // Fanned Tail Feathers
+                const tailCols = ["#b45309", "#dc2626", "#f59e0b", "#b45309", "#dc2626"];
+                tailCols.forEach((col, i) => {
+                    ctx.fillStyle = col;
+                    ctx.beginPath();
+                    ctx.ellipse(-9, -4 - i * 2.2, 10, 3.8, -0.4 + i * 0.18, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Feet
+                ctx.strokeStyle = "#f59e0b";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(-3, 8); ctx.lineTo(-3, 15);
+                ctx.moveTo(4, 8); ctx.lineTo(4, 15);
+                ctx.stroke();
+
+                // Plump Body & Head
+                ctx.fillStyle = "#78350f";
+                ctx.beginPath();
+                ctx.ellipse(0, 1, 11, 8.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = "#92400e";
+                ctx.beginPath();
+                ctx.arc(9, -8, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Beak & Crimson Wattle
+                ctx.fillStyle = "#facc15";
+                ctx.beginPath();
+                ctx.moveTo(13, -9);
+                ctx.lineTo(18, -7);
+                ctx.lineTo(13, -5);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = "#dc2626";
+                ctx.fillRect(11, -5, 3, 5);
+                ctx.restore();
+            }
+
+            function drawPartyOverlay(partyMode, dtScale, tick) {
+                if (partyMode === "night") {
+                    const beams = [
+                        { x: 180, angle: Math.sin(tick * 0.04) * 0.35, col: "rgba(244, 63, 94, 0.14)" },
+                        { x: 420, angle: Math.cos(tick * 0.035) * 0.35, col: "rgba(34, 211, 238, 0.14)" },
+                        { x: 640, angle: Math.sin(tick * 0.05 + 1) * 0.3, col: "rgba(250, 204, 21, 0.12)" }
+                    ];
+                    beams.forEach(bm => {
+                        ctx.save();
+                        ctx.translate(bm.x, 298);
+                        if (!prefersReducedMotion) ctx.rotate(bm.angle);
+                        ctx.fillStyle = bm.col;
+                        ctx.beginPath();
+                        ctx.moveTo(-6, 0);
+                        ctx.lineTo(-55, -285);
+                        ctx.lineTo(55, -285);
+                        ctx.lineTo(6, 0);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.restore();
+                    });
+                }
+
+                // Sidewalk Speaker Stacks + Dancing Equalizers
+                [206, 526].forEach(sx => {
+                    ctx.fillStyle = "#090d16";
+                    ctx.fillRect(sx, 272, 16, 28);
+                    ctx.strokeStyle = partyMode === "day" ? "#facc15" : "#22d3ee";
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(sx, 272, 16, 28);
+                    const eqH = prefersReducedMotion ? 5 : 3 + Math.abs(Math.sin(tick * 0.25 + sx)) * 6;
+                    ctx.fillStyle = partyMode === "day" ? "#f59e0b" : "#f43f5e";
+                    ctx.fillRect(sx + 3, 294 - eqH, 10, eqH);
+                });
+
+                // Dancing Party Crowd
+                const dancers = [
+                    { x: 292, hue: "#22d3ee", phase: 0 },
+                    { x: 325, hue: "#f43f5e", phase: 1.5 },
+                    { x: 586, hue: "#facc15", phase: 3.1 }
+                ];
+                dancers.forEach(d => {
+                    const jump = prefersReducedMotion ? 0 : Math.abs(Math.sin(tick * 0.22 + d.phase)) * 6;
+                    ctx.save();
+                    ctx.translate(d.x, 336 - jump);
+                    ctx.fillStyle = d.hue;
+                    ctx.fillRect(-5, -6, 10, 16);
+                    ctx.fillStyle = "#dfb07c";
+                    ctx.beginPath();
+                    ctx.arc(0, -11, 4.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = "#1e293b";
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(-2, 10); ctx.lineTo(-3, 21);
+                    ctx.moveTo(2, 10); ctx.lineTo(3, 21);
+                    ctx.stroke();
+                    ctx.restore();
+                });
+
+                // Floating Confetti
+                confettiPool.forEach(cf => {
+                    ctx.fillStyle = cf.color;
+                    ctx.fillRect(cf.x, cf.y, 3.5, 3.5);
+                    if (!prefersReducedMotion) {
+                        cf.y += cf.vy * dtScale;
+                        cf.x += Math.sin(tick * 0.08 + cf.y * 0.05) * 0.5 * dtScale;
+                        if (cf.y > 356) {
+                            cf.y = 40;
+                            cf.x = 140 + Math.random() * 540;
+                        }
+                    }
+                });
+            }
+
             let tickCount = 0;
             let lastTime = performance.now();
             let fpsFrames = 0;
             let fpsLast = performance.now();
 
-            function renderSteamAndRain(dtScale, weather, includeTraffic) {
+            function renderSteamAndRain(dtScale, weather, includeTraffic, holiday) {
                 if (weather.tint !== "rgba(0,0,0,0)") {
                     ctx.fillStyle = weather.tint;
                     ctx.fillRect(0, 0, LOGICAL_W, 300);
@@ -3378,6 +3958,10 @@
                         if (d.dir < 0 && d.x < -40) d.x = LOGICAL_W + 40;
                     }
                 });
+
+                if (holiday && holiday.id === "xmas") {
+                    drawSantaSleigh(tickCount);
+                }
 
                 // Rising Manhole Steam
                 steam.forEach(st => {
@@ -3398,6 +3982,14 @@
                     }
                 });
 
+                if (weather.party) {
+                    drawPartyOverlay(weather.party, dtScale, tickCount);
+                }
+
+                if (holiday && holiday.id === "thanksgiving") {
+                    drawTurkey(tickCount);
+                }
+
                 if (includeTraffic) {
                     cars.forEach(car => {
                         drawVehicle(car);
@@ -3409,25 +4001,48 @@
                     });
                 }
 
-                // Dynamic Weather Rain
-                ctx.strokeStyle = "rgba(34, 211, 238, 0.24)";
-                ctx.lineWidth = 1.2;
-                ctx.beginPath();
-                const activeRain = Math.min(rain.length, weather.rainCount);
-                for (let i = 0; i < activeRain; i++) {
-                    const p = rain[i];
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(p.x - 2.2, p.y + p.len);
-                    if (!prefersReducedMotion) {
-                        p.y += p.speed * dtScale;
-                        p.x -= 0.85 * dtScale;
-                        if (p.y > 365 + (i % 75)) {
-                            p.y = -15;
-                            p.x = Math.random() * LOGICAL_W;
+                // Dynamic Weather Precipitation (Rain / Snow / Blizzard)
+                const activeCount = Math.min(precipPool.length, weather.precipCount || 0);
+                if (weather.precip === "rain" && activeCount > 0) {
+                    ctx.strokeStyle = "rgba(34, 211, 238, 0.25)";
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    for (let i = 0; i < activeCount; i++) {
+                        const p = precipPool[i];
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p.x - 2.2, p.y + p.len);
+                        if (!prefersReducedMotion) {
+                            p.y += p.speed * dtScale;
+                            p.x -= 0.85 * dtScale;
+                            if (p.y > 365 + (i % 75)) { p.y = -15; p.x = Math.random() * LOGICAL_W; }
                         }
                     }
+                    ctx.stroke();
+                } else if ((weather.precip === "snow" || weather.precip === "blizzard") && activeCount > 0) {
+                    const isBlizz = weather.precip === "blizzard";
+                    ctx.fillStyle = isBlizz ? "rgba(248, 250, 252, 0.88)" : "rgba(241, 245, 249, 0.72)";
+                    ctx.beginPath();
+                    for (let i = 0; i < activeCount; i++) {
+                        const p = precipPool[i];
+                        const rad = isBlizz ? p.r * 1.15 : p.r;
+                        ctx.moveTo(p.x + rad, p.y);
+                        ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+                        if (!prefersReducedMotion) {
+                            p.y += (isBlizz ? p.speed * 0.52 : p.speed * 0.22) * dtScale;
+                            p.x += (isBlizz ? -4.2 : Math.sin(tickCount * 0.04 + i) * 0.6) * dtScale;
+                            if (p.y > 410) { p.y = -10; p.x = Math.random() * LOGICAL_W; }
+                            if (p.x < -10) p.x = LOGICAL_W + 5;
+                        }
+                    }
+                    ctx.fill();
+                    if (isBlizz) {
+                        const mistGrad = ctx.createLinearGradient(0, 210, 0, 450);
+                        mistGrad.addColorStop(0, "rgba(226, 232, 240, 0)");
+                        mistGrad.addColorStop(1, "rgba(226, 232, 240, 0.16)");
+                        ctx.fillStyle = mistGrad;
+                        ctx.fillRect(0, 210, LOGICAL_W, 240);
+                    }
                 }
-                ctx.stroke();
             }
 
             function render(now) {
@@ -3453,6 +4068,8 @@
                 }
 
                 const weather = getWeather();
+                const holiday = getHoliday();
+                const needKey = getStreetCacheKey(GameState.raw.location, weather, holiday);
 
                 if (anim.mode === "SUBWAY_RIDE") {
                     drawSubwayTrain();
@@ -3479,11 +4096,11 @@
                         GameState.finishTravelDay();
                     }
                 } else if (anim.mode === "RIDESHARE_RIDE") {
-                    if (cachedBorough !== GameState.raw.location) {
+                    if (cachedKey !== needKey) {
                         buildStreetCache(GameState.raw.location);
                     }
                     ctx.drawImage(streetCache, 0, 0);
-                    renderSteamAndRain(dtScale, weather, false);
+                    renderSteamAndRain(dtScale, weather, false, holiday);
 
                     const svcLabel = anim.rideService === "cab" ? "NYC CAB" : (anim.rideService === "lyft" ? "LYFT PINK" : "UBER BLACK");
                     anim.timer += prefersReducedMotion ? dtScale * 4 : dtScale;
@@ -3518,11 +4135,11 @@
                         GameState.finishTravelDay();
                     }
                 } else {
-                    if (cachedBorough !== GameState.raw.location) {
+                    if (cachedKey !== needKey) {
                         buildStreetCache(GameState.raw.location);
                     }
                     ctx.drawImage(streetCache, 0, 0);
-                    renderSteamAndRain(dtScale, weather, true);
+                    renderSteamAndRain(dtScale, weather, true, holiday);
 
                     // Mode Animations
                     if (anim.mode === "DEAL") {
@@ -3557,11 +4174,25 @@
                             drawCharacter(255 + (anim.timer / 30) * 365, anim.playerY, "player", 1, "walk", tickCount);
                         } else if (anim.timer < 75) {
                             drawCharacter(620, anim.playerY, "player", -1, "idle", tickCount);
-                            drawBodegaSnackIcon(anim.bodegaItemId, 594, 304 - Math.sin(anim.timer * 0.25) * 4);
+                            drawFoodSnackIcon(anim.bodegaItemId, 594, 304 - Math.sin(anim.timer * 0.25) * 4, "bodega");
                         } else {
                             anim.mode = "STREET";
                             GameState.raw.busy = false;
-                            setStatus(`${GameState.raw.location.toUpperCase()} // ${weather.label}`);
+                            setStatus(`${GameState.raw.location.toUpperCase()} // ${getWeatherLabel()}`);
+                            UIManager.updateUI();
+                        }
+                    } else if (anim.mode === "PIZZA_EAT") {
+                        anim.timer += dtScale;
+                        setStatus(`${GameState.raw.location.toUpperCase()} // PIZZA PARLOR`);
+                        if (anim.timer < 30) {
+                            drawCharacter(255 + (anim.timer / 30) * 170, anim.playerY, "player", 1, "walk", tickCount);
+                        } else if (anim.timer < 75) {
+                            drawCharacter(425, anim.playerY, "player", -1, "idle", tickCount);
+                            drawFoodSnackIcon(anim.bodegaItemId, 400, 302 - Math.sin(anim.timer * 0.25) * 4, "pizza");
+                        } else {
+                            anim.mode = "STREET";
+                            GameState.raw.busy = false;
+                            setStatus(`${GameState.raw.location.toUpperCase()} // ${getWeatherLabel()}`);
                             UIManager.updateUI();
                         }
                     } else if (anim.mode === "COP_SEARCH") {
@@ -3683,6 +4314,9 @@
                 initDPI,
                 buildSubwayCache,
                 buildStreetCache,
+                invalidateCache,
+                getWeather,
+                getHoliday,
                 getWeatherLabel,
                 setStatus,
                 setMode: m => { anim.mode = m; },
@@ -3691,6 +4325,7 @@
                 startRideshareTrip: (borough, service) => { anim.mode = "RIDESHARE_RIDE"; anim.targetBorough = borough; anim.rideService = service; anim.timer = 0; },
                 startDealAnim: type => { anim.mode = "DEAL"; anim.dealType = type; anim.timer = 0; },
                 startBodegaAnim: itemId => { anim.mode = "BODEGA_EAT"; anim.bodegaItemId = itemId; anim.timer = 0; },
+                startPizzaAnim: itemId => { anim.mode = "PIZZA_EAT"; anim.bodegaItemId = itemId; anim.timer = 0; },
                 startCopSearch: clean => { anim.mode = "COP_SEARCH"; anim.searchClean = clean; anim.timer = 0; },
                 startCopStandby: () => { anim.mode = "COP_STANDBY"; anim.timer = 0; },
                 startCopRun: () => { anim.mode = "COP_RUN"; anim.timer = 0; },
@@ -3732,9 +4367,13 @@
                 UIManager.closeTradeModal();
                 UIManager.closeFinanceModal();
                 UIManager.closeBodegaModal();
+                UIManager.closePizzaModal();
                 UIManager.closeArmoryModal();
                 UIManager.closeBurnerModal();
                 UIManager.closeTurfModal();
+                ViewportEngine.invalidateCache();
+                ViewportEngine.buildStreetCache(GameState.raw.location);
+                ViewportEngine.setStatus(`${GameState.raw.location.toUpperCase()} // ${ViewportEngine.getWeatherLabel()}`);
                 UIManager.updateUI();
             }
 
@@ -3788,6 +4427,20 @@
                     const s2 = SeededRNG.next();
                     SeededRNG.setSeed(null);
                     assert("Unit Testing", "SeededRNG State Save/Restore Determinism", r1 === s1 && r2 === s2, `Matched outputs: ${r1.toFixed(6)}, ${r2.toFixed(6)}`);
+
+                    GameState.raw.hp = 60;
+                    GameState.raw.cash = 500;
+                    GameState.raw.heat.Bronx = 2;
+                    const atePizza = GameState.buyPizzaItem("knots", true);
+                    assert("Unit Testing", "Pizza Parlor Garlic Knots (+22% HP & -1 Heat)", atePizza && GameState.raw.hp === 82 && GameState.raw.heat.Bronx === 1 && GameState.raw.cash === 455, `HP: ${GameState.raw.hp}%, Heat: ${GameState.raw.heat.Bronx}`);
+
+                    const weatherIds = WEATHER_CYCLES.map(w => w.id);
+                    const hasAllScenes = ["RAIN_STORM", "SNOW_FALL", "BLIZZARD", "DAY_PARTY", "NIGHT_PARTY"].every(id => weatherIds.includes(id));
+                    GameState.raw.holidayOverride = "thanksgiving";
+                    const tkHoliday = ViewportEngine.getHoliday();
+                    GameState.raw.holidayOverride = "xmas";
+                    const xmasHoliday = ViewportEngine.getHoliday();
+                    assert("Unit Testing", "Weather, Parties & Major Holiday Cycles", hasAllScenes && tkHoliday && tkHoliday.id === "thanksgiving" && xmasHoliday && xmasHoliday.id === "xmas", `7 scenes + Xmas (Santa) & Thanksgiving (Turkey)`);
                 }
 
                 // 2. INTEGRATION FLOW
@@ -3995,8 +4648,15 @@
                         moonTaps = 0;
                         GameState.triggerCyberEasterEgg();
                     }
-                } else {
-                    moonTaps = 0;
+                    return;
+                }
+                moonTaps = 0;
+                if (!GameState.raw.busy) {
+                    if (x >= 342 && x <= 512 && y >= 170 && y <= 300) {
+                        UIManager.openPizzaModal();
+                    } else if (x >= 552 && x <= 778 && y >= 162 && y <= 300) {
+                        UIManager.openBodegaModal();
+                    }
                 }
             });
 

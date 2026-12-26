@@ -29,7 +29,9 @@ Retro-futuristic NYC trading & territory strategy game built as a cross-platform
 
 ## Touch & Gameplay Features
 - **Cross-Platform Mobile PWA**: Standalone install support for Android Chrome (`sw.js` + `manifest.webmanifest`) and iPhone Safari (`apple-touch-icon.png`), notch/home-bar safe-area padding, swipe gestures on the street canvas (swipe left for **Burner Phone**, swipe right for **Turf & Crew**), and native Share Sheet support for Score Cards.
-- **Dynamic 2D NYC Canvas**: Six distinct boroughs (`Bronx`, `Ghetto`, `Central Park`, `Manhattan`, `Coney Island`, `Brooklyn`) with custom landmarks, weather cycles, skyline drones, street steam, and animations.
+- **Holidays, Weather & Street Parties**: Live cycles for **Christmas (Santa & Reindeer Sleigh)**, **Thanksgiving (Strutting NYC Turkey)**, **Snow**, **Rain**, **Arctic Blizzard**, **Day Block Parties**, and **Night Street Raves** — toggleable anytime right above the dispatch log.
+- **Tony's 24/7 NYC Pizza Parlor**: Grab slices, Garlic Knots, or a Party Pie via the Pizza Parlor button (or by tapping the parlor right on the street canvas) to heal HP and cool NYPD Heat.
+- **Dynamic 2D NYC Canvas**: Six distinct boroughs (`Bronx`, `Ghetto`, `Central Park`, `Manhattan`, `Coney Island`, `Brooklyn`) with custom landmarks, skyline drones, street steam, and animations.
 - **Transit & Rideshare**: Travel via `MTA ($0)`, `Cab ($150)`, `Lyft ($225)`, or `Uber ($325)` with differing cop encounter modifiers, mugging protection, and heat cooling.
 - **Turf, Crew & Burner Phone**: Purchase borough fronts for daily passive income and safe houses, recruit crew (`Cipher` & `Tank`), equip sprite cosmetics (`Holo-Visor & Gold Chain`, `Chrome Cyber-Trenchcoat`), and ping Darknet tips or cool NYPD heat via the Encrypted Burner Phone.
 - **Daily Seed & Built-In QA Suite**: Toggle deterministic Daily Challenge seeds (`SEED-YYYY-MM-DD`) and run the built-in 6-suite QA & 100-run Monte Carlo bot simulator right inside the app.
