@@ -316,7 +316,7 @@
             </div>
             <div class="bg-[#0d1220] px-2.5 py-1.5 rounded-lg border border-slate-800/90 flex flex-col justify-between">
                 <div class="flex items-center justify-between gap-1">
-                    <span class="text-[13px] text-slate-400 leading-tight">Coat</span>
+                    <span id="hud-coat-label" class="text-[13px] text-slate-400 leading-tight truncate">Coat</span>
                     <span id="hud-coat" class="mono text-[13px] font-bold text-violet-300">0 / 100</span>
                 </div>
                 <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1" aria-hidden="true">
@@ -465,9 +465,9 @@
                             <svg class="w-4 h-4 text-rose-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/></svg>
                             <span>Armory</span>
                         </button>
-                        <button type="button" onclick="GameState.upgradeCoat()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-violet-500/18 border border-violet-500/45 text-violet-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
+                        <button type="button" id="coat-upgrade-btn" onclick="GameState.upgradeCoat()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-violet-500/18 border border-violet-500/45 text-violet-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
                             <svg class="w-4 h-4 text-violet-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-4-3-4 2-4-2-4 3-2 6 3 2v6h14v-6l3-2-2-6z"/></svg>
-                            <span>Coat +50 ($1.5k)</span>
+                            <span id="coat-upgrade-label">Leather Jacket ($1.5k)</span>
                         </button>
                     </div>
 
@@ -767,6 +767,22 @@
             { id: "pie", name: "20\" Block Party Pie", price: 160, hp: 75, heatCool: 1, desc: "+75% HP for the crew & cools 1 star of NYPD Heat" }
         ];
 
+        const COAT_TIERS = [
+            { minCap: 0, id: "trench", name: "Street Trenchcoat", shortLabel: "Coat", nextName: "Studded Leather Jacket", nextBtn: "Leather Jacket ($1.5k)", nextCost: 1500 },
+            { minCap: 150, id: "leather", name: "Studded Leather Jacket", shortLabel: "Leather", nextName: "Goose-Down Puffer", nextBtn: "Goose-Down ($2.5k)", nextCost: 2500 },
+            { minCap: 200, id: "goosedown", name: "Goose-Down Puffer", shortLabel: "Goose-Down", nextName: "Designer Cyber Jacket", nextBtn: "Designer Coat ($4k)", nextCost: 4000 },
+            { minCap: 250, id: "designer", name: "Designer Cyber Jacket", shortLabel: "Designer", nextName: "Royal Mink Fur Coat", nextBtn: "Fur Coat ($6.5k)", nextCost: 6500 },
+            { minCap: 300, id: "fur", name: "Royal Mink Fur Coat", shortLabel: "Fur Coat", nextName: "Fur Coat Pockets +50", nextBtn: "Coat +50 ($5k)", nextCost: 5000 }
+        ];
+
+        function getCoatTier(cap) {
+            let cur = COAT_TIERS[0];
+            for (let i = 0; i < COAT_TIERS.length; i++) {
+                if (cap >= COAT_TIERS[i].minCap) cur = COAT_TIERS[i];
+            }
+            return cur;
+        }
+
         const DRUGS = [
             { id: "weed", name: "Synth-Weed", min: 300, max: 900, color: "#00ff66" },
             { id: "shrooms", name: "Neo-Shrooms", min: 650, max: 1400, color: "#c084fc" },
@@ -969,7 +985,8 @@
         function cacheDOM() {
             const ids = [
                 "hud-day", "hud-cash", "hud-bank", "hud-debt", "hud-hp", "hud-hp-bar",
-                "hud-coat", "hud-coat-bar", "hud-heat", "hud-gun",
+                "hud-coat", "hud-coat-label", "hud-coat-bar", "hud-heat", "hud-gun",
+                "coat-upgrade-btn", "coat-upgrade-label",
                 "current-borough-label", "borough-buttons", "market-list", "viewport-status",
                 "game-log", "encounter-modal", "encounter-desc", "btn-bribe", "gameover-modal",
                 "gameover-title", "gameover-summary", "bodega-modal", "bodega-cash", "bodega-hp",
@@ -1707,15 +1724,18 @@
             }
 
             function upgradeCoat(silent = false) {
-                if (state.busy || state.cash < 1500) {
-                    if (!silent && !state.busy) UIManager.logMsg("Need $1,500 to upgrade your trenchcoat.", "text-amber-300");
+                const curTier = getCoatTier(state.coatMax);
+                const cost = curTier.nextCost;
+                if (state.busy || state.cash < cost) {
+                    if (!silent && !state.busy) UIManager.logMsg(`Need $${cost.toLocaleString()} for ${curTier.nextName}.`, "text-amber-300");
                     return false;
                 }
-                state.cash -= 1500;
+                state.cash -= cost;
                 state.coatMax += 50;
+                const newTier = getCoatTier(state.coatMax);
                 if (!silent) {
-                    ViewportEngine.addFloatingText("+50 COAT CAPACITY", 205, 275, "#a78bfa");
-                    UIManager.logMsg(`Trenchcoat pockets expanded. Capacity: <b>${state.coatMax}</b>.`, "text-violet-300");
+                    ViewportEngine.addFloatingText(`${newTier.shortLabel.toUpperCase()} +50`, 190, 275, "#a78bfa");
+                    UIManager.logMsg(`Upgraded to <b>${newTier.name}</b>! Capacity: <b>${state.coatMax}</b>.`, "text-violet-300");
                 }
                 UIManager.updateUI();
                 return true;
@@ -1909,11 +1929,15 @@
                     DOM["hud-hp-bar"].style.width = `${Math.max(0, Math.min(100, s.hp))}%`;
                     DOM["hud-hp-bar"].className = `h-full rounded-full transition-[width] duration-200 ${s.hp <= 30 ? 'bg-rose-500' : (s.hp <= 60 ? 'bg-amber-400' : 'bg-emerald-400')}`;
                 }
+                const coatTier = getCoatTier(s.coatMax);
+                if (DOM["hud-coat-label"]) DOM["hud-coat-label"].innerText = coatTier.id === "trench" ? "Coat" : coatTier.shortLabel;
                 DOM["hud-coat"].innerText = `${s.coatUsed} / ${s.coatMax}`;
                 if (DOM["hud-coat-bar"]) {
                     const coatPct = s.coatMax > 0 ? Math.min(100, Math.round((s.coatUsed / s.coatMax) * 100)) : 0;
                     DOM["hud-coat-bar"].style.width = `${coatPct}%`;
                 }
+                if (DOM["coat-upgrade-label"]) DOM["coat-upgrade-label"].innerText = coatTier.nextBtn;
+                if (DOM["coat-upgrade-btn"]) DOM["coat-upgrade-btn"].disabled = s.busy || s.cash < coatTier.nextCost;
                 if (DOM["hud-heat"]) {
                     DOM["hud-heat"].innerText = `${localHeat} / 5`;
                     DOM["hud-heat"].className = `mono text-sm font-bold ${localHeat >= 3 ? "text-rose-400" : (localHeat >= 1 ? "text-amber-300" : "text-slate-300")}`;
@@ -2414,6 +2438,111 @@
                 hitFlash: 0,
                 screenShake: 0
             };
+
+            const snowTracks = [];
+            const puddleRipples = [];
+            const splashDrops = [];
+            const SIDEWALK_PUDDLES = [220, 268, 314];
+            let lastTrackX = 255;
+            let trackSide = 1;
+
+            function recordPacingMark(stepX, facing, isWalking, weather) {
+                if (!isWalking || Math.abs(stepX - lastTrackX) < 13) return;
+                lastTrackX = stepX;
+                trackSide = -trackSide;
+                const yPos = 365 + trackSide * 1.8;
+
+                if (weather.precip === "snow" || weather.precip === "blizzard") {
+                    snowTracks.push({ x: stepX, y: yPos, dir: facing, alpha: 0.92 });
+                    if (snowTracks.length > 28) snowTracks.shift();
+                } else if (weather.precip === "rain") {
+                    for (let i = 0; i < SIDEWALK_PUDDLES.length; i++) {
+                        if (Math.abs(stepX - SIDEWALK_PUDDLES[i]) < 26) {
+                            puddleRipples.push({ x: stepX, y: 365, r: 2.5, maxR: 15, alpha: 0.9 });
+                            if (puddleRipples.length > 18) puddleRipples.shift();
+                            for (let s = 0; s < 3; s++) {
+                                splashDrops.push({
+                                    x: stepX + (s - 1) * 3,
+                                    y: 364,
+                                    vx: (s - 1) * 0.9 - facing * 0.4,
+                                    vy: -1.8 - (s % 2) * 0.7,
+                                    alpha: 0.9
+                                });
+                            }
+                            if (splashDrops.length > 24) splashDrops.splice(0, splashDrops.length - 24);
+                            break;
+                        }
+                    }
+                }
+            }
+
+            function renderSidewalkGroundEffects(dtScale, weather) {
+                const isSnowy = weather.precip === "snow" || weather.precip === "blizzard";
+                if (isSnowy) {
+                    // Draw frosted boot tracks left while pacing
+                    for (let i = snowTracks.length - 1; i >= 0; i--) {
+                        const t = snowTracks[i];
+                        ctx.save();
+                        ctx.translate(t.x, t.y);
+                        ctx.fillStyle = `rgba(15, 23, 42, ${t.alpha * 0.48})`;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, 5.5, 2.2, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = `rgba(241, 245, 249, ${t.alpha * 0.65})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                        ctx.restore();
+                        if (!prefersReducedMotion) {
+                            t.alpha -= (weather.precip === "blizzard" ? 0.007 : 0.004) * dtScale;
+                            if (t.alpha <= 0) snowTracks.splice(i, 1);
+                        }
+                    }
+                } else if (weather.precip === "rain") {
+                    // Reflective sidewalk puddles + splash ripples
+                    SIDEWALK_PUDDLES.forEach(px => {
+                        ctx.fillStyle = "rgba(34, 211, 238, 0.22)";
+                        ctx.beginPath();
+                        ctx.ellipse(px, 365, 23, 3.8, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    });
+
+                    if (!prefersReducedMotion && Math.random() < (weather.id === "RAIN_STORM" ? 0.18 : 0.07) * dtScale) {
+                        const px = SIDEWALK_PUDDLES[Math.floor(Math.random() * SIDEWALK_PUDDLES.length)];
+                        puddleRipples.push({ x: px + (Math.random() - 0.5) * 24, y: 365, r: 1.5, maxR: 11, alpha: 0.72 });
+                        if (puddleRipples.length > 18) puddleRipples.shift();
+                    }
+
+                    for (let i = puddleRipples.length - 1; i >= 0; i--) {
+                        const rp = puddleRipples[i];
+                        ctx.strokeStyle = `rgba(103, 232, 249, ${rp.alpha})`;
+                        ctx.lineWidth = 1.1;
+                        ctx.beginPath();
+                        ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.26, 0, 0, Math.PI * 2);
+                        ctx.stroke();
+                        if (!prefersReducedMotion) {
+                            rp.r += 0.36 * dtScale;
+                            rp.alpha -= 0.025 * dtScale;
+                            if (rp.alpha <= 0 || rp.r >= rp.maxR) puddleRipples.splice(i, 1);
+                        }
+                    }
+
+                    for (let i = splashDrops.length - 1; i >= 0; i--) {
+                        const sp = splashDrops[i];
+                        ctx.fillStyle = `rgba(165, 243, 252, ${sp.alpha})`;
+                        ctx.fillRect(sp.x, sp.y, 2, 2);
+                        if (!prefersReducedMotion) {
+                            sp.x += sp.vx * dtScale;
+                            sp.y += sp.vy * dtScale;
+                            sp.vy += 0.18 * dtScale;
+                            sp.alpha -= 0.05 * dtScale;
+                            if (sp.alpha <= 0 || sp.y > 368) splashDrops.splice(i, 1);
+                        }
+                    }
+                }
+            }
 
             const precipPool = Array.from({ length: 165 }, (_, i) => ({
                 x: Math.random() * 800,
@@ -3271,13 +3400,34 @@
                 ctx.ellipse(6 - legSwing, 42, 5.5, 2.8, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Torso / Coat / Gear
+                // Torso / Tiered Outerwear Coat / Gear
                 if (role === "player") {
                     const cos = GameState.raw.cosmetics || [];
                     const hasVisor = cos.includes("visor");
                     const hasExo = cos.includes("exosuit");
-                    const coatGrad = ctx.createLinearGradient(-15, -16, 15, 24);
-                    if (hasExo) {
+                    const coatTier = getCoatTier(GameState.raw.coatMax);
+                    const isPlush = coatTier.id === "goosedown" || coatTier.id === "fur";
+                    const torsoX = isPlush ? -16 : -14;
+                    const torsoW = isPlush ? 32 : 28;
+
+                    const coatGrad = ctx.createLinearGradient(torsoX, -16, torsoX + torsoW, 24);
+                    if (coatTier.id === "fur") {
+                        coatGrad.addColorStop(0, "#92400e");
+                        coatGrad.addColorStop(0.55, "#78350f");
+                        coatGrad.addColorStop(1, "#451a03");
+                    } else if (coatTier.id === "designer") {
+                        coatGrad.addColorStop(0, "#111827");
+                        coatGrad.addColorStop(0.55, "#064e3b");
+                        coatGrad.addColorStop(1, "#0f172a");
+                    } else if (coatTier.id === "goosedown") {
+                        coatGrad.addColorStop(0, "#1e40af");
+                        coatGrad.addColorStop(0.6, "#1e293b");
+                        coatGrad.addColorStop(1, "#0f172a");
+                    } else if (coatTier.id === "leather") {
+                        coatGrad.addColorStop(0, "#27272a");
+                        coatGrad.addColorStop(0.5, "#18181b");
+                        coatGrad.addColorStop(1, "#09090b");
+                    } else if (hasExo) {
                         coatGrad.addColorStop(0, "#0f172a");
                         coatGrad.addColorStop(0.55, "#312e81");
                         coatGrad.addColorStop(1, "#0f172a");
@@ -3287,33 +3437,85 @@
                     }
                     ctx.fillStyle = coatGrad;
                     ctx.beginPath();
-                    ctx.roundRect(-14, -15 + walkBob, 28, 38, 5);
+                    ctx.roundRect(torsoX, -15 + walkBob, torsoW, coatTier.id === "fur" ? 40 : 38, isPlush ? 7 : 5);
                     ctx.fill();
 
-                    // Subtle rim highlight instead of full wireframe box
+                    // Coat Tier Specific Details
+                    if (coatTier.id === "leather") {
+                        // Diagonal chrome zipper + silver studs + crimson trim
+                        ctx.strokeStyle = "#e2e8f0";
+                        ctx.lineWidth = 1.6;
+                        ctx.beginPath();
+                        ctx.moveTo(-4, -14 + walkBob);
+                        ctx.lineTo(6, 16 + walkBob);
+                        ctx.stroke();
+                        ctx.fillStyle = "#f43f5e";
+                        ctx.fillRect(-10, -14 + walkBob, 4, 10);
+                        ctx.fillStyle = "#f8fafc";
+                        [-9, -3, 5].forEach(sx => ctx.fillRect(sx, -11 + walkBob, 2, 2));
+                    } else if (coatTier.id === "goosedown") {
+                        // Quilted horizontal baffle seams + insulated storm collar
+                        ctx.strokeStyle = "rgba(147, 197, 253, 0.35)";
+                        ctx.lineWidth = 1.3;
+                        [-4, 6, 15].forEach(by => {
+                            ctx.beginPath();
+                            ctx.moveTo(-14, by + walkBob);
+                            ctx.lineTo(14, by + walkBob);
+                            ctx.stroke();
+                        });
+                        ctx.fillStyle = "#38bdf8";
+                        ctx.fillRect(-1, -14 + walkBob, 2, 34);
+                    } else if (coatTier.id === "designer") {
+                        // Luxury gold & emerald couture stripe & chest emblem
+                        ctx.fillStyle = "#facc15";
+                        ctx.fillRect(-13, -3 + walkBob, 26, 2.5);
+                        ctx.fillStyle = "#34d399";
+                        ctx.fillRect(-13, 1 + walkBob, 26, 2);
+                        ctx.fillStyle = "#facc15";
+                        ctx.fillRect(4, -10 + walkBob, 5, 4);
+                    } else if (coatTier.id === "fur") {
+                        // Plush cream-gold fur shawl collar & fluffy hem
+                        ctx.fillStyle = "#fde68a";
+                        ctx.beginPath();
+                        ctx.roundRect(-17, -17 + walkBob, 34, 9, 4);
+                        ctx.fill();
+                        ctx.fillStyle = "#fef3c7";
+                        ctx.beginPath();
+                        ctx.roundRect(-16, 19 + walkBob, 32, 6, 3);
+                        ctx.fill();
+                        ctx.fillStyle = "#facc15";
+                        ctx.fillRect(-2, -6 + walkBob, 4, 24);
+                    }
+
+                    // Rim highlight (Exosuit / Armor / Tier glow)
                     ctx.strokeStyle = hasExo
                         ? "rgba(250, 204, 21, 0.9)"
-                        : (GameState.raw.armor > 0 ? "rgba(250, 204, 21, 0.75)" : "rgba(34, 211, 238, 0.55)");
-                    ctx.lineWidth = hasExo ? 2.1 : 1.4;
+                        : (coatTier.id === "designer" || coatTier.id === "fur"
+                            ? "rgba(250, 204, 21, 0.8)"
+                            : (GameState.raw.armor > 0 ? "rgba(250, 204, 21, 0.75)" : "rgba(34, 211, 238, 0.55)"));
+                    ctx.lineWidth = (hasExo || coatTier.id === "designer") ? 2.1 : 1.4;
                     ctx.beginPath();
-                    ctx.moveTo(-13, 21 + walkBob);
-                    ctx.lineTo(-13, -12 + walkBob);
-                    ctx.lineTo(13, -12 + walkBob);
+                    ctx.moveTo(torsoX + 1, 21 + walkBob);
+                    ctx.lineTo(torsoX + 1, -12 + walkBob);
+                    ctx.lineTo(torsoX + torsoW - 1, -12 + walkBob);
                     ctx.stroke();
 
                     if (GameState.raw.armor > 0) {
                         ctx.fillStyle = "rgba(250, 204, 21, 0.22)";
                         ctx.fillRect(-10, -10 + walkBob, 20, 18);
                     }
-                    // Popped collar & inner shirt V
-                    ctx.fillStyle = hasExo ? "#facc15" : "#334155";
-                    ctx.beginPath();
-                    ctx.moveTo(-8, -15 + walkBob);
-                    ctx.lineTo(0, -4 + walkBob);
-                    ctx.lineTo(8, -15 + walkBob);
-                    ctx.fill();
-                    ctx.fillStyle = hasExo ? "#facc15" : "#22d3ee";
-                    ctx.fillRect(-1, -4 + walkBob, 2, 16);
+
+                    // Popped collar & inner shirt V (when not covered by fur shawl)
+                    if (coatTier.id !== "fur") {
+                        ctx.fillStyle = hasExo ? "#facc15" : (coatTier.id === "leather" ? "#09090b" : "#334155");
+                        ctx.beginPath();
+                        ctx.moveTo(-8, -15 + walkBob);
+                        ctx.lineTo(0, -4 + walkBob);
+                        ctx.lineTo(8, -15 + walkBob);
+                        ctx.fill();
+                        ctx.fillStyle = hasExo ? "#facc15" : (coatTier.id === "leather" ? "#f43f5e" : "#22d3ee");
+                        ctx.fillRect(-1, -4 + walkBob, 2, 16);
+                    }
 
                     if (hasVisor) {
                         ctx.strokeStyle = "#facc15";
@@ -3982,6 +4184,8 @@
                     }
                 });
 
+                renderSidewalkGroundEffects(dtScale, weather);
+
                 if (weather.party) {
                     drawPartyOverlay(weather.party, dtScale, tickCount);
                 }
@@ -4273,7 +4477,9 @@
                     } else {
                         const idleWalk = prefersReducedMotion ? 0 : Math.sin(tickCount * 0.022) * 42;
                         const facing = prefersReducedMotion ? 1 : (Math.cos(tickCount * 0.022) >= 0 ? 1 : -1);
-                        drawCharacter(255 + idleWalk, anim.playerY, "player", facing, prefersReducedMotion ? "idle" : "walk", tickCount);
+                        const px = 255 + idleWalk;
+                        recordPacingMark(px, facing, !prefersReducedMotion, weather);
+                        drawCharacter(px, anim.playerY, "player", facing, prefersReducedMotion ? "idle" : "walk", tickCount);
                     }
                 }
 
@@ -4441,6 +4647,15 @@
                     GameState.raw.holidayOverride = "xmas";
                     const xmasHoliday = ViewportEngine.getHoliday();
                     assert("Unit Testing", "Weather, Parties & Major Holiday Cycles", hasAllScenes && tkHoliday && tkHoliday.id === "thanksgiving" && xmasHoliday && xmasHoliday.id === "xmas", `7 scenes + Xmas (Santa) & Thanksgiving (Turkey)`);
+
+                    GameState.initDefault();
+                    GameState.raw.cash = 20000;
+                    const u1 = GameState.upgradeCoat(true);
+                    const u2 = GameState.upgradeCoat(true);
+                    const u3 = GameState.upgradeCoat(true);
+                    const u4 = GameState.upgradeCoat(true);
+                    const furTier = getCoatTier(GameState.raw.coatMax);
+                    assert("Unit Testing", "Coat Tiers (Leather -> Goose-Down -> Designer -> Fur)", u1 && u2 && u3 && u4 && GameState.raw.coatMax === 300 && furTier.id === "fur", `Final Tier: ${furTier.name} (${GameState.raw.coatMax})`);
                 }
 
                 // 2. INTEGRATION FLOW
