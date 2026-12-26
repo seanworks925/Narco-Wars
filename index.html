@@ -251,6 +251,10 @@
                     class="btn-cyber mono text-[13px] font-semibold bg-amber-500/12 hover:bg-amber-500/22 text-amber-300 border border-amber-400/45 px-2.5 py-0.5 rounded-lg">
                     Free Run
                 </button>
+                <button type="button" id="hud-rep-badge" onclick="UIManager.openContactsModal()" title="Street Reputation & Contacts"
+                    class="btn-cyber mono text-[12px] font-semibold bg-emerald-500/12 hover:bg-emerald-500/22 text-emerald-300 border border-emerald-400/45 px-2 py-0.5 rounded-lg">
+                    Rep 10 · Nobody
+                </button>
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
@@ -433,6 +437,15 @@
                 <div id="borough-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[12px]"></div>
             </div>
 
+            <!-- World Event Banner (visible when active) -->
+            <div id="world-event-banner" class="hidden panel-surface rounded-xl px-3 py-2 border border-amber-400/50 flex items-center justify-between gap-2 text-[13px]">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0" aria-hidden="true"></span>
+                    <span id="world-event-text" class="text-amber-200 font-semibold truncate">World Event</span>
+                </div>
+                <span id="world-event-days" class="mono text-[12px] text-amber-300 shrink-0">2d left</span>
+            </div>
+
             <!-- Street Market -->
             <div class="panel-surface rounded-xl p-3 flex-1 flex flex-col">
                 <div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-1.5 mb-1.5">
@@ -450,7 +463,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[13px]">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[13px]">
                         <button type="button" onclick="UIManager.openBurnerModal()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-cyan-500/18 border border-cyan-400/55 text-cyan-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
                             <svg class="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                             <span>Burner</span>
@@ -459,9 +472,20 @@
                             <svg class="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1"/></svg>
                             <span>Turf / Crew</span>
                         </button>
+                        <button type="button" onclick="UIManager.openLogisticsModal()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-sky-500/18 border border-sky-400/55 text-sky-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-sky-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16h6v-5l-3-4h-3"/><rect x="2" y="7" width="14" height="9"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+                            <span>Logistics</span>
+                        </button>
+                        <button type="button" onclick="UIManager.openContactsModal()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-fuchsia-500/18 border border-fuchsia-400/55 text-fuchsia-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-fuchsia-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+                            <span>Contacts</span>
+                        </button>
+                    </div>
+
+                    <div class="border-t border-slate-800/80 pt-2 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[13px]">
                         <button type="button" onclick="UIManager.openPizzaModal()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-orange-500/18 border border-orange-400/55 text-orange-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
                             <svg class="w-4 h-4 text-orange-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 20l9-3 9 3L12 2z"/><circle cx="12" cy="12" r="1"/><circle cx="10" cy="15" r="1"/><circle cx="14" cy="15" r="1"/></svg>
-                            <span>Pizza Parlor</span>
+                            <span>Pizza</span>
                         </button>
                         <button type="button" onclick="UIManager.openBodegaModal()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-emerald-500/18 border border-emerald-400/55 text-emerald-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
                             <svg class="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
@@ -471,9 +495,9 @@
                             <svg class="w-4 h-4 text-rose-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="7"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="3" y1="12" x2="7" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/></svg>
                             <span>Armory</span>
                         </button>
-                        <button type="button" id="coat-upgrade-btn" onclick="GameState.upgradeCoat()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-violet-500/18 border border-violet-500/45 text-violet-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5">
+                        <button type="button" id="coat-upgrade-btn" onclick="GameState.upgradeCoat()" class="btn-cyber min-h-[38px] whitespace-nowrap bg-[#141a2e] hover:bg-violet-500/18 border border-violet-500/45 text-violet-200 font-semibold py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1.5 text-[12px]">
                             <svg class="w-4 h-4 text-violet-400 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-4-3-4 2-4-2-4 3-2 6 3 2v6h14v-6l3-2-2-6z"/></svg>
-                            <span id="coat-upgrade-label">Leather Jacket ($1.5k)</span>
+                            <span id="coat-upgrade-label" class="truncate">Leather ($1.5k)</span>
                         </button>
                     </div>
 
@@ -556,6 +580,40 @@
             <div id="turf-items-list" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-1"></div>
             <button type="button" autofocus onclick="UIManager.closeTurfModal()" class="btn-cyber bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-[13px]">
                 Close Empire Menu
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Smuggling Logistics & Dead Drops Dialog -->
+    <dialog id="logistics-modal" closedby="any" aria-labelledby="logistics-dialog-title" class="cyber-dialog max-w-lg w-[calc(100%-2rem)] max-h-[88vh]">
+        <div class="p-4 sm:p-5 flex flex-col gap-3.5 overflow-hidden">
+            <div class="flex items-start justify-between border-b border-slate-800/80 pb-3">
+                <div>
+                    <h1 id="logistics-dialog-title" class="text-base font-bold text-sky-300">Smuggling Logistics &amp; Safe Drops</h1>
+                    <p class="text-[13px] text-slate-400 mt-0.5">Ship stash ahead across NYC &amp; NJ without risking street frisks</p>
+                </div>
+                <button type="button" onclick="UIManager.closeLogisticsModal()" aria-label="Close logistics dialog" class="btn-cyber text-slate-400 hover:text-white w-8 h-8 rounded-lg inline-flex items-center justify-center border border-transparent hover:border-slate-700">✕</button>
+            </div>
+            <div id="logistics-body" class="flex-1 overflow-y-auto flex flex-col gap-3 pr-1"></div>
+            <button type="button" autofocus onclick="UIManager.closeLogisticsModal()" class="btn-cyber bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-[13px]">
+                Close Logistics
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Characterized Contacts & Reputation Dialog -->
+    <dialog id="contacts-modal" closedby="any" aria-labelledby="contacts-dialog-title" class="cyber-dialog max-w-lg w-[calc(100%-2rem)] max-h-[88vh]">
+        <div class="p-4 sm:p-5 flex flex-col gap-3.5 overflow-hidden">
+            <div class="flex items-start justify-between border-b border-slate-800/80 pb-3">
+                <div>
+                    <h1 id="contacts-dialog-title" class="text-base font-bold text-fuchsia-300">Contacts &amp; Street Reputation</h1>
+                    <p id="contacts-rep-summary" class="text-[13px] text-slate-400 mt-0.5">Build cred to unlock better margins, higher credit &amp; safer drops</p>
+                </div>
+                <button type="button" onclick="UIManager.closeContactsModal()" aria-label="Close contacts dialog" class="btn-cyber text-slate-400 hover:text-white w-8 h-8 rounded-lg inline-flex items-center justify-center border border-transparent hover:border-slate-700">✕</button>
+            </div>
+            <div id="contacts-list" class="flex-1 overflow-y-auto flex flex-col gap-2.5 pr-1"></div>
+            <button type="button" autofocus onclick="UIManager.closeContactsModal()" class="btn-cyber bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 rounded-xl text-[13px]">
+                Close Contacts
             </button>
         </div>
     </dialog>
@@ -846,6 +904,49 @@
             { id: "exosuit", name: "Chrome Cyber-Trenchcoat", price: 12000, desc: "Upgrades sprite coat to glowing gold-chrome trim" }
         ];
 
+        const REP_TIERS = [
+            { min: 0, title: "Nobody", buyDisc: 0.0, sellBonus: 0.0, loanCap: 25000, smuggleDisc: 0.0 },
+            { min: 20, title: "Runner", buyDisc: 0.03, sellBonus: 0.04, loanCap: 30000, smuggleDisc: 0.10 },
+            { min: 40, title: "Plug", buyDisc: 0.06, sellBonus: 0.07, loanCap: 35000, smuggleDisc: 0.20 },
+            { min: 60, title: "Shot Caller", buyDisc: 0.08, sellBonus: 0.10, loanCap: 42000, smuggleDisc: 0.30 },
+            { min: 80, title: "Kingpin", buyDisc: 0.10, sellBonus: 0.14, loanCap: 50000, smuggleDisc: 0.40 }
+        ];
+
+        function getRepTier(rep) {
+            let cur = REP_TIERS[0];
+            for (let i = 0; i < REP_TIERS.length; i++) {
+                if ((rep || 0) >= REP_TIERS[i].min) cur = REP_TIERS[i];
+            }
+            return cur;
+        }
+
+        const WORLD_EVENTS = [
+            { id: "tunnel_lock", name: "Tunnel Lockdown", desc: "NJ/NYC crossings choked — Jersey City & Newark prices surge 1.45x.", days: 3, regions: ["Jersey City", "Newark NJ", "Manhattan"], drugs: ["coke", "heroin"], priceMult: 1.45, copMult: 1.2 },
+            { id: "port_strike", name: "Port Strike", desc: "Container backlog hits Pure Yayo & Black Tar (1.55x); Weed drops (0.75x).", days: 3, regions: null, drugs: ["coke", "heroin"], priceMult: 1.55, crashDrugs: ["weed"], crashMult: 0.75, copMult: 1.0 },
+            { id: "festival", name: "Citywide Festival", desc: "Huge crowds spike Chrome Ecstasy & Cyber-Acid (1.5x); fewer patrols.", days: 2, regions: null, drugs: ["mdma", "acid"], priceMult: 1.5, copMult: 0.8 },
+            { id: "dea_sweep", name: "DEA Taskforce Sweep", desc: "Heavy sweeps across all boroughs (+35% patrol risk). Use Waymo/Cybercab!", days: 2, regions: null, drugs: ["acid", "coke"], priceMult: 1.28, copMult: 1.35 },
+            { id: "supply_glut", name: "Harbor Supply Glut", desc: "Discount drop across Synth-Weed & Neo-Shrooms (0.68x). Stock up!", days: 2, regions: null, drugs: ["weed", "shrooms"], priceMult: 0.68, copMult: 0.95 },
+            { id: "tech_expo", name: "Midtown Tech Expo", desc: "Manhattan buyers pay premium for Quantum Dust & Neo-Shrooms (1.5x).", days: 3, regions: ["Manhattan"], drugs: ["quantum", "shrooms"], priceMult: 1.5, copMult: 0.9 }
+        ];
+
+        const CONTACTS_ROSTER = [
+            { id: "vex", name: "Vex Morales", role: "PATH Dispatcher & Smuggler", borough: "Jersey City", color: "#06b6d4", initials: "VM", quote: "HUDSON tunnels are my living room. Stash your weight with me and skip the frisk." },
+            { id: "elena", name: "Mami Elena", role: "Bronx Laundromat Boss", borough: "Bronx", color: "#f59e0b", initials: "ME", quote: "I hear every siren and port rumor before it hits the scanner, mijo." },
+            { id: "kairo", name: "Kairo Vance", role: "Midtown Hedge-Fund Plug", borough: "Manhattan", color: "#a78bfa", initials: "KV", quote: "Bring me volume in Midtown and your credit line opens right up." },
+            { id: "bones", name: "Sgt. \"Bones\" Miller", role: "Ironbound Precinct Liaison", borough: "Newark NJ", color: "#f43f5e", initials: "BM", quote: "Keep the block quiet and I'll lose the paperwork on your local heat." }
+        ];
+
+        const BOROUGH_AUDIO = {
+            "Bronx":        { label: "Bronx Bass", wave: "sawtooth", filterFreq: 210, tempo: 480, vol: 0.017, notes: [41.2, 41.2, 49.0, 38.89, 41.2, 41.2, 55.0, 49.0] },
+            "Manhattan":    { label: "Manhattan Neon", wave: "square", filterFreq: 1850, tempo: 205, vol: 0.010, notes: [220, 261.63, 329.63, 392.0, 329.63, 440.0, 392.0, 293.66] },
+            "Ghetto":       { label: "Queensbridge Sub", wave: "sawtooth", filterFreq: 270, tempo: 430, vol: 0.015, notes: [46.25, 46.25, 51.91, 41.2, 46.25, 55.0, 46.25, 38.89] },
+            "Central Park": { label: "Park Drift", wave: "sine", filterFreq: 900, tempo: 580, vol: 0.013, notes: [196.0, 246.94, 293.66, 220.0] },
+            "Brooklyn":     { label: "Brooklyn Pulse", wave: "triangle", filterFreq: 430, tempo: 380, vol: 0.015, notes: [55.0, 65.41, 73.42, 65.41, 55.0, 49.0, 65.41, 55.0] },
+            "Coney Island": { label: "Boardwalk Arp", wave: "triangle", filterFreq: 1350, tempo: 290, vol: 0.011, notes: [261.63, 329.63, 392.0, 523.25, 392.0, 329.63] },
+            "Jersey City":  { label: "Waterfront Synth", wave: "triangle", filterFreq: 780, tempo: 315, vol: 0.013, notes: [110.0, 130.81, 164.81, 146.83, 110.0, 196.0] },
+            "Newark NJ":    { label: "Ironbound Hum", wave: "sawtooth", filterFreq: 310, tempo: 340, vol: 0.014, notes: [49.0, 49.0, 58.27, 49.0, 65.41, 43.65] }
+        };
+
         const StorageHelper = {
             get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
             set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -904,8 +1005,9 @@
             let soundOn = StorageHelper.get("dw2_sound") !== "0";
             let ctx = null;
             let synthTimer = null;
+            let humNodes = null;
+            let currentMood = "Bronx";
             let step = 0;
-            const bassNotes = [55, 55, 65.41, 49.0, 55, 55, 73.42, 65.41];
 
             const iconOn = `<svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
             const iconOff = `<svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
@@ -926,31 +1028,109 @@
                 } catch (e) {}
             }
 
+            function stopSubwayHum() {
+                if (!humNodes) return;
+                try {
+                    humNodes.osc1.stop();
+                    humNodes.osc2.stop();
+                    humNodes.gain.disconnect();
+                } catch (e) {}
+                humNodes = null;
+            }
+
+            function startSubwayHum() {
+                if (humNodes || !soundOn) return;
+                try {
+                    const ac = ensureCtx();
+                    if (!ac) return;
+                    const osc1 = ac.createOscillator();
+                    const osc2 = ac.createOscillator();
+                    const filter = ac.createBiquadFilter();
+                    const gain = ac.createGain();
+                    osc1.type = "sawtooth";
+                    osc1.frequency.value = 52;
+                    osc2.type = "triangle";
+                    osc2.frequency.value = 55;
+                    filter.type = "lowpass";
+                    filter.frequency.value = 140;
+                    gain.gain.value = 0.022;
+                    osc1.connect(filter);
+                    osc2.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(ac.destination);
+                    osc1.start();
+                    osc2.start();
+                    humNodes = { osc1, osc2, filter, gain };
+                } catch (e) {}
+            }
+
             function startAmbientSynth() {
-                if (synthTimer || !soundOn) return;
+                if (!soundOn) return;
+                stopAmbientSynth();
+
+                if (currentMood === "subway") {
+                    startSubwayHum();
+                    synthTimer = setInterval(() => {
+                        if (!soundOn || currentMood !== "subway") return;
+                        try {
+                            const ac = ensureCtx();
+                            if (!ac) return;
+                            const osc = ac.createOscillator();
+                            const gain = ac.createGain();
+                            osc.type = "square";
+                            osc.frequency.value = step % 2 === 0 ? 78 : 66;
+                            step++;
+                            gain.gain.setValueAtTime(0.008, ac.currentTime);
+                            gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.09);
+                            osc.connect(gain);
+                            gain.connect(ac.destination);
+                            osc.start();
+                            osc.stop(ac.currentTime + 0.1);
+                        } catch (e) {}
+                    }, 360);
+                    return;
+                }
+
+                const cfg = BOROUGH_AUDIO[currentMood] || BOROUGH_AUDIO["Bronx"];
                 synthTimer = setInterval(() => {
                     if (!soundOn) return;
                     try {
-                        ensureCtx();
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = "triangle";
-                        osc.frequency.value = bassNotes[step % bassNotes.length];
+                        const ac = ensureCtx();
+                        if (!ac) return;
+                        const osc = ac.createOscillator();
+                        const filter = ac.createBiquadFilter();
+                        const gain = ac.createGain();
+                        osc.type = cfg.wave;
+                        osc.frequency.value = cfg.notes[step % cfg.notes.length];
+                        filter.type = "lowpass";
+                        filter.frequency.value = cfg.filterFreq;
                         step++;
-                        gain.gain.setValueAtTime(0.014, ctx.currentTime);
-                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.34);
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
+                        const dur = Math.max(0.12, (cfg.tempo / 1000) * 0.78);
+                        gain.gain.setValueAtTime(cfg.vol, ac.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+                        osc.connect(filter);
+                        filter.connect(gain);
+                        gain.connect(ac.destination);
                         osc.start();
-                        osc.stop(ctx.currentTime + 0.35);
+                        osc.stop(ac.currentTime + dur + 0.02);
                     } catch (e) {}
-                }, 420);
+                }, cfg.tempo);
             }
 
             function stopAmbientSynth() {
                 if (synthTimer) {
                     clearInterval(synthTimer);
                     synthTimer = null;
+                }
+                stopSubwayHum();
+            }
+
+            function setSceneMood(mood) {
+                if (!mood || mood === currentMood) return;
+                currentMood = mood;
+                step = 0;
+                if (soundOn && ctx && ctx.state === "running") {
+                    startAmbientSynth();
                 }
             }
 
@@ -966,18 +1146,19 @@
             function playTone(color) {
                 if (!soundOn) return;
                 try {
-                    ensureCtx();
-                    startAmbientSynth();
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
+                    const ac = ensureCtx();
+                    if (!ac) return;
+                    if (!synthTimer) startAmbientSynth();
+                    const osc = ac.createOscillator();
+                    const gain = ac.createGain();
                     const bad = color === "#ff0055" || color === "#f43f5e";
                     osc.type = bad ? "sawtooth" : "triangle";
                     osc.frequency.value = bad ? 120 : (color === "#ffcc00" || color === "#f59e0b" ? 440 : 660);
                     gain.gain.value = 0.04;
                     osc.connect(gain);
-                    gain.connect(ctx.destination);
+                    gain.connect(ac.destination);
                     osc.start();
-                    osc.stop(ctx.currentTime + 0.13);
+                    osc.stop(ac.currentTime + 0.13);
                     if (bad && navigator.vibrate) navigator.vibrate(50);
                 } catch (e) {}
             }
@@ -990,7 +1171,16 @@
                 else stopAmbientSynth();
             }
 
-            return { playTone, toggleSound, syncButton, stopAmbientSynth, unlockAudio, isEnabled: () => soundOn };
+            return {
+                playTone,
+                toggleSound,
+                syncButton,
+                stopAmbientSynth,
+                setSceneMood,
+                getMood: () => currentMood,
+                unlockAudio,
+                isEnabled: () => soundOn
+            };
         })();
 
         const DOM = {};
@@ -1010,7 +1200,9 @@
                 "finance-amt-slider", "finance-confirm-btn", "fps-counter", "qa-modal",
                 "qa-total", "qa-pass", "qa-fail", "qa-time", "qa-results-container", "snd-btn",
                 "burner-modal", "burner-tip-output", "turf-modal", "turf-items-list", "seed-badge",
-                "scene-cycle-btn", "holiday-cycle-btn", "view3d-btn"
+                "scene-cycle-btn", "holiday-cycle-btn", "view3d-btn",
+                "hud-rep-badge", "world-event-banner", "world-event-text", "world-event-days",
+                "logistics-modal", "logistics-body", "contacts-modal", "contacts-rep-summary", "contacts-list"
             ];
             ids.forEach(id => { DOM[id] = document.getElementById(id); });
         }
@@ -1035,6 +1227,11 @@
                 transitMode: "subway",
                 sceneOverride: "auto",
                 holidayOverride: "auto",
+                rep: 10,
+                activeEvent: null,
+                shipments: [],
+                stashByBorough: {},
+                activeContract: null,
                 heat: { Bronx: 0, Ghetto: 0, "Central Park": 0, Manhattan: 0, "Coney Island": 0, Brooklyn: 0, "Jersey City": 0, "Newark NJ": 0 },
                 turf: [],
                 crew: [],
@@ -1074,6 +1271,11 @@
                 state.transitMode = "subway";
                 state.sceneOverride = "auto";
                 state.holidayOverride = "auto";
+                state.rep = 10;
+                state.activeEvent = null;
+                state.shipments = [];
+                state.stashByBorough = {};
+                state.activeContract = null;
                 state.heat = { Bronx: 0, Ghetto: 0, "Central Park": 0, Manhattan: 0, "Coney Island": 0, Brooklyn: 0, "Jersey City": 0, "Newark NJ": 0 };
                 state.turf = [];
                 state.crew = [];
@@ -1091,9 +1293,174 @@
                 return DRUGS.filter(d => !d.secret || state.cyberGodMode);
             }
 
+            function addRep(delta) {
+                state.rep = Math.max(0, Math.min(100, (state.rep || 0) + delta));
+                if (DOM["hud-rep-badge"]) {
+                    const tier = getRepTier(state.rep);
+                    DOM["hud-rep-badge"].innerText = `Rep ${state.rep} · ${tier.title}`;
+                }
+            }
+
+            function getLoanCap() {
+                return getRepTier(state.rep).loanCap;
+            }
+
+            function tickWorldEvent(silent = false) {
+                if (state.activeEvent) {
+                    state.activeEvent.daysLeft -= 1;
+                    if (state.activeEvent.daysLeft <= 0) {
+                        if (!silent) UIManager.logMsg(`World Event ended: <b>${state.activeEvent.name}</b>.`, "text-slate-400");
+                        state.activeEvent = null;
+                    }
+                }
+                if (!state.activeEvent && SeededRNG.next() < 0.30) {
+                    const ev = WORLD_EVENTS[Math.floor(SeededRNG.next() * WORLD_EVENTS.length)];
+                    state.activeEvent = { ...ev, daysLeft: ev.days };
+                    if (!silent) {
+                        UIManager.logMsg(`<b>WORLD EVENT — ${ev.name}:</b> ${ev.desc} (${ev.days} days)`, "text-amber-300");
+                    }
+                }
+            }
+
+            function sendShipment(drugId, qty, toBorough, stealth = false, silent = false) {
+                qty = Math.floor(Number(qty) || 0);
+                if (state.busy || qty <= 0 || !toBorough || toBorough === state.location) return false;
+                const drug = DRUGS.find(d => d.id === drugId);
+                if (!drug || (state.inventory[drugId] || 0) < qty) return false;
+
+                const unitRef = (state.prices[drugId] && state.prices[drugId].price) || drug.min;
+                const repTier = getRepTier(state.rep);
+                const feeRate = stealth ? 0.22 : 0.12;
+                const fee = Math.max(120, Math.round(unitRef * qty * feeRate * (1 - repTier.smuggleDisc)));
+                if (state.cash < fee) {
+                    if (!silent) UIManager.logMsg(`Need $${fee.toLocaleString()} for smuggling courier fee.`, "text-amber-300");
+                    return false;
+                }
+
+                const crossHudson = (["Jersey City", "Newark NJ"].includes(state.location) !== ["Jersey City", "Newark NJ"].includes(toBorough));
+                const transitDays = stealth ? 1 : (crossHudson ? 2 : 1);
+
+                state.cash -= fee;
+                state.inventory[drugId] -= qty;
+                state.coatUsed = Math.max(0, state.coatUsed - qty);
+                if (state.inventory[drugId] === 0) state.avgCost[drugId] = 0;
+
+                state.shipments.push({
+                    id: `S-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+                    drugId,
+                    qty,
+                    from: state.location,
+                    to: toBorough,
+                    daysLeft: transitDays,
+                    stealth: Boolean(stealth),
+                    cost: fee
+                });
+
+                if (!silent) {
+                    ViewportEngine.addFloatingText(`SHIPPED ${qty}x -> ${toBorough.toUpperCase()}`, 190, 260, "#38bdf8");
+                    UIManager.logMsg(`Dispatched <b>${qty}x ${drug.name}</b> via ${stealth ? "Stealth Drop" : "Courier"} to <b>${toBorough}</b> (${transitDays}d, $${fee.toLocaleString()} fee).`, "text-sky-300");
+                    UIManager.openLogisticsModal();
+                }
+                UIManager.updateUI();
+                return true;
+            }
+
+            function processArrivingShipments(silent = false) {
+                if (!Array.isArray(state.shipments) || !state.shipments.length) return;
+                const remaining = [];
+                state.shipments.forEach(sh => {
+                    sh.daysLeft -= 1;
+                    if (sh.daysLeft > 0) {
+                        remaining.push(sh);
+                        return;
+                    }
+                    const repTier = getRepTier(state.rep);
+                    const hasLookout = state.crew.includes("lookout");
+                    const hasTurf = state.turf.includes(sh.to);
+                    const baseRisk = sh.stealth ? 0 : 0.16;
+                    const risk = Math.max(0, baseRisk - (hasLookout ? 0.08 : 0) - (hasTurf ? 0.05 : 0) - repTier.smuggleDisc * 0.1);
+                    if (!silent && risk > 0 && SeededRNG.next() < risk) {
+                        addRep(-3);
+                        UIManager.logMsg(`Courier intercepted in <b>${sh.to}</b>! Lost ${sh.qty}x ${sh.drugId} (-3 Rep).`, "text-rose-400");
+                    } else {
+                        if (!state.stashByBorough[sh.to]) state.stashByBorough[sh.to] = {};
+                        state.stashByBorough[sh.to][sh.drugId] = (state.stashByBorough[sh.to][sh.drugId] || 0) + sh.qty;
+                        addRep(4);
+                        if (!silent) {
+                            const d = DRUGS.find(x => x.id === sh.drugId);
+                            UIManager.logMsg(`Smuggled drop landed in <b>${sh.to}</b> Safe House: <b>${sh.qty}x ${d ? d.name : sh.drugId}</b> (+4 Rep).`, "text-sky-300");
+                        }
+                    }
+                });
+                state.shipments = remaining;
+            }
+
+            function claimStash(borough, drugId, silent = false) {
+                const stored = (state.stashByBorough[borough] && state.stashByBorough[borough][drugId]) || 0;
+                const space = state.coatMax - state.coatUsed;
+                const moveQty = Math.min(stored, space);
+                if (moveQty <= 0) return false;
+                state.stashByBorough[borough][drugId] -= moveQty;
+                if (state.stashByBorough[borough][drugId] <= 0) delete state.stashByBorough[borough][drugId];
+                state.inventory[drugId] = (state.inventory[drugId] || 0) + moveQty;
+                state.coatUsed += moveQty;
+                if (!silent) {
+                    const d = DRUGS.find(x => x.id === drugId);
+                    UIManager.logMsg(`Claimed <b>${moveQty}x ${d ? d.name : drugId}</b> from ${borough} Safe House.`, "text-emerald-400");
+                    UIManager.openLogisticsModal();
+                }
+                UIManager.updateUI();
+                return true;
+            }
+
+            function acceptContract(contactId, silent = false) {
+                const contact = CONTACTS_ROSTER.find(c => c.id === contactId);
+                if (!contact) return false;
+                const pool = getVisibleDrugs().slice(0, 4);
+                const drug = pool[Math.floor(SeededRNG.next() * pool.length)];
+                const qty = 3 + Math.floor(SeededRNG.next() * 4);
+                const rewardCash = Math.round(((drug.min + drug.max) * 0.5) * qty * 0.35 + 1200);
+                state.activeContract = {
+                    contactId: contact.id,
+                    drugId: drug.id,
+                    qty,
+                    targetBorough: contact.borough,
+                    rewardCash,
+                    rewardRep: 8,
+                    expiresDay: state.day + 6
+                };
+                if (!silent) {
+                    UIManager.logMsg(`<b>${contact.name}:</b> "Get me ${qty}x ${drug.name} in ${contact.borough} by Day ${state.activeContract.expiresDay} for +$${rewardCash.toLocaleString()} & +8 Rep."`, "text-fuchsia-300");
+                    UIManager.openContactsModal();
+                }
+                UIManager.updateUI();
+                return true;
+            }
+
+            function completeContract(silent = false) {
+                const ct = state.activeContract;
+                if (!ct) return false;
+                if (state.location !== ct.targetBorough || (state.inventory[ct.drugId] || 0) < ct.qty) return false;
+                state.inventory[ct.drugId] -= ct.qty;
+                state.coatUsed = Math.max(0, state.coatUsed - ct.qty);
+                if (state.inventory[ct.drugId] === 0) state.avgCost[ct.drugId] = 0;
+                state.cash += ct.rewardCash;
+                addRep(ct.rewardRep);
+                const contact = CONTACTS_ROSTER.find(c => c.id === ct.contactId);
+                state.activeContract = null;
+                if (!silent) {
+                    ViewportEngine.addFloatingText(`CONTRACT +$${ct.rewardCash.toLocaleString()}`, 190, 245, "#f0abfc");
+                    UIManager.logMsg(`Delivered for <b>${contact ? contact.name : "Contact"}</b>: <b>+$${ct.rewardCash.toLocaleString()}</b> &amp; <b>+${ct.rewardRep} Rep</b>!`, "text-emerald-400");
+                    UIManager.openContactsModal();
+                }
+                UIManager.updateUI();
+                return true;
+            }
+
             function rollMarketPrices(silent = false) {
                 const prev = state.prices || {};
                 const nextPrices = {};
+                const ev = state.activeEvent;
                 DRUGS.forEach(d => {
                     let price = Math.floor(SeededRNG.next() * (d.max - d.min + 1)) + d.min;
                     let status = "normal";
@@ -1109,6 +1476,17 @@
                         status = "crash";
                         if (!silent && (!d.secret || state.cyberGodMode)) {
                             UIManager.logMsg(`Cheap drop in ${state.location}: <b>${d.name}</b> dropped to $${price.toLocaleString()}.`, "text-emerald-400");
+                        }
+                    }
+                    if (!silent && ev) {
+                        const regionOk = !ev.regions || ev.regions.includes(state.location);
+                        if (regionOk && ev.drugs && ev.drugs.includes(d.id)) {
+                            price = Math.round(price * ev.priceMult);
+                            if (ev.priceMult >= 1.2) status = "spike";
+                            else if (ev.priceMult <= 0.8) status = "crash";
+                        } else if (regionOk && ev.crashDrugs && ev.crashDrugs.includes(d.id)) {
+                            price = Math.round(price * (ev.crashMult || 0.75));
+                            status = "crash";
                         }
                     }
                     const prevPrice = prev[d.id] ? prev[d.id].price : null;
@@ -1152,6 +1530,7 @@
                 ViewportEngine.buildStreetCache(state.location);
                 ViewportEngine.setStatus(`${state.location.toUpperCase()} // ${ViewportEngine.getWeatherLabel()}`);
                 updateSceneButtons();
+                AudioSystem.setSceneMood(state.location);
                 rollMarketPrices(true);
                 UIManager.updateUI();
                 UIManager.logMsg(`<b>Narco Wars (${GAME_VERSION})</b> ready: ${state.maxDays}-day run (${dailySeedMode ? getTodaySeedCode() : "Free Run"}) in ${state.location}.`, "text-cyan-300");
@@ -1274,6 +1653,22 @@
                     UIManager.logMsg(`Turf Fronts generated <b>+$${passiveCash.toLocaleString()}</b> passive income.`, "text-amber-300");
                 }
 
+                // Process arriving smuggling shipments & world events
+                processArrivingShipments(false);
+                tickWorldEvent(false);
+                if (state.activeContract && state.day > state.activeContract.expiresDay) {
+                    UIManager.logMsg("Active contact delivery contract expired (-2 Rep).", "text-rose-400");
+                    addRep(-2);
+                    state.activeContract = null;
+                }
+                AudioSystem.setSceneMood(state.location);
+
+                // Check waiting Safe House stash in current region
+                const localStash = state.stashByBorough[state.location];
+                if (localStash && Object.values(localStash).some(v => v > 0)) {
+                    UIManager.logMsg(`Safe House stash waiting in <b>${state.location}</b> — open <b>Logistics</b> to claim.`, "text-sky-300");
+                }
+
                 const arrivalVerb = usedTransit.id === "subway" ? "Arrived via MTA at" : `Pulled up via ${usedTransit.label} to`;
                 UIManager.logMsg(`${arrivalVerb} <b>${state.location}</b> (Day ${state.day}/${state.maxDays}).`, "text-cyan-300");
                 rollMarketPrices();
@@ -1322,8 +1717,10 @@
                 }
 
                 const localHeat = state.heat[state.location] || 0;
-                const copMult = weather ? (weather.copMult || 1.0) : 1.0;
-                const copChance = (0.16 + (localHeat * 0.08)) * usedTransit.copMult * copMult;
+                const evCopMult = (state.activeEvent && state.activeEvent.copMult) ? state.activeEvent.copMult : 1.0;
+                const copMult = (weather ? (weather.copMult || 1.0) : 1.0) * evCopMult;
+                const repHeatMod = state.rep >= 60 ? 0.04 : 0;
+                const copChance = (0.16 + (localHeat * 0.08) + repHeatMod) * usedTransit.copMult * copMult;
                 const mugChance = usedTransit.mugSafe ? 0 : 0.16;
                 const roll = SeededRNG.next();
 
@@ -1467,7 +1864,9 @@
                 const drug = DRUGS.find(d => d.id === drugId);
                 if (!drug || !state.prices[drugId]) return false;
 
-                const price = state.prices[drugId].price;
+                const basePrice = state.prices[drugId].price;
+                const repDisc = silentAnim ? 0 : getRepTier(state.rep).buyDisc;
+                const price = Math.max(1, Math.round(basePrice * (1 - repDisc)));
                 const space = state.coatMax - state.coatUsed;
                 const maxAfford = Math.floor(state.cash / price);
                 const finalQty = Math.min(qty, space, maxAfford);
@@ -1503,7 +1902,9 @@
                 const finalQty = Math.min(qty, owned);
                 if (finalQty <= 0) return false;
 
-                const price = state.prices[drugId].price;
+                const basePrice = state.prices[drugId].price;
+                const repBonus = silentAnim ? 0 : getRepTier(state.rep).sellBonus;
+                const price = Math.max(1, Math.round(basePrice * (1 + repBonus)));
                 const revenue = finalQty * price;
                 const profitPerUnit = price - (state.avgCost[drugId] || 0);
                 const totalProfit = profitPerUnit * finalQty;
@@ -1515,6 +1916,9 @@
 
                 if (!silentAnim && finalQty >= 15) {
                     state.heat[state.location] = Math.min(5, (state.heat[state.location] || 0) + 1);
+                }
+                if (!silentAnim && finalQty >= 5) {
+                    addRep(Math.min(3, Math.floor(finalQty / 5)));
                 }
 
                 if (!silentAnim) {
@@ -1568,7 +1972,7 @@
                         UIManager.logMsg(`Paid Loan Shark <b>$${pay.toLocaleString()}</b>. Remaining debt: $${state.debt.toLocaleString()}.`, "text-emerald-400");
                     }
                 } else if (mode === "borrow") {
-                    const allowed = Math.min(amt, Math.max(0, 25000 - state.debt));
+                    const allowed = Math.min(amt, Math.max(0, getLoanCap() - state.debt));
                     if (allowed <= 0) return false;
                     state.cash += allowed;
                     state.debt += allowed;
@@ -1857,6 +2261,7 @@
                     ViewportEngine.invalidateCache();
                     ViewportEngine.buildStreetCache(state.location);
                     ViewportEngine.setStatus(`${state.location.toUpperCase()} // ${ViewportEngine.getWeatherLabel()}`);
+                    AudioSystem.setSceneMood(state.location);
                     UIManager.updateUI();
                     UIManager.logMsg(`Resumed campaign on <b>Day ${state.day}/${state.maxDays}</b>.`, "text-amber-300");
                     return true;
@@ -1885,6 +2290,14 @@
                 executeSellDrug,
                 sellEverything,
                 executeFinanceAction,
+                addRep,
+                getLoanCap,
+                tickWorldEvent,
+                sendShipment,
+                processArrivingShipments,
+                claimStash,
+                acceptContract,
+                completeContract,
                 buyBodegaItem,
                 buyPizzaItem,
                 buyArmoryItem,
@@ -1961,6 +2374,19 @@
                 }
                 DOM["hud-gun"].innerText = `${s.weapon.name} · ${s.turf.length}T`;
                 DOM["current-borough-label"].innerText = s.location.toUpperCase();
+                if (DOM["hud-rep-badge"]) {
+                    const rt = getRepTier(s.rep);
+                    DOM["hud-rep-badge"].innerText = `Rep ${s.rep || 0} · ${rt.title}`;
+                }
+                if (DOM["world-event-banner"]) {
+                    if (s.activeEvent) {
+                        DOM["world-event-banner"].classList.remove("hidden");
+                        DOM["world-event-text"].innerText = `${s.activeEvent.name}: ${s.activeEvent.desc}`;
+                        DOM["world-event-days"].innerText = `${s.activeEvent.daysLeft}d left`;
+                    } else {
+                        DOM["world-event-banner"].classList.add("hidden");
+                    }
+                }
             }
 
             function renderBoroughs() {
@@ -2167,6 +2593,152 @@
                 if (dlg && dlg.open) dlg.close();
             }
 
+            function openLogisticsModal() {
+                if (GameState.raw.busy) return;
+                const s = GameState.raw;
+                const heldDrugs = DRUGS.filter(d => (s.inventory[d.id] || 0) > 0);
+                const otherRegions = BOROUGHS.filter(b => b !== s.location);
+                const repTier = getRepTier(s.rep);
+
+                const sendForm = heldDrugs.length
+                    ? `<div class="bg-[#0d1322] border border-slate-800/90 p-3 rounded-xl flex flex-col gap-2.5">
+                        <div class="text-sm font-semibold text-sky-300">Dispatch Smuggling Shipment</div>
+                        <div class="grid grid-cols-2 gap-2 text-[13px]">
+                            <select id="ship-drug" aria-label="Commodity" class="bg-[#070a12] border border-slate-700 rounded-lg px-2 py-1.5 text-slate-100">
+                                ${heldDrugs.map(d => `<option value="${d.id}">${d.name} (${s.inventory[d.id]} held)</option>`).join("")}
+                            </select>
+                            <select id="ship-dest" aria-label="Destination" class="bg-[#070a12] border border-slate-700 rounded-lg px-2 py-1.5 text-slate-100">
+                                ${otherRegions.map(b => `<option value="${b}">${b}</option>`).join("")}
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2 text-[13px]">
+                            <input id="ship-qty" type="number" min="1" value="1" class="mono w-24 bg-[#070a12] border border-slate-700 rounded-lg px-2 py-1.5 text-center text-white text-base">
+                            <button type="button" onclick="UIManager.submitShipment(false)" class="btn-cyber flex-1 min-h-[36px] bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/60 text-sky-200 font-semibold rounded-lg px-2 py-1.5">Courier (-12%)</button>
+                            <button type="button" onclick="UIManager.submitShipment(true)" class="btn-cyber flex-1 min-h-[36px] bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/60 text-emerald-200 font-semibold rounded-lg px-2 py-1.5">Stealth (0% Risk)</button>
+                        </div>
+                        <div class="text-[12px] text-slate-400">Rep discount active: <b>${Math.round(repTier.smuggleDisc * 100)}% off</b> smuggling fees.</div>
+                    </div>`
+                    : `<div class="bg-[#0d1322] border border-slate-800/90 p-3 rounded-xl text-[13px] text-slate-400">Buy product at the Street Market first to dispatch a smuggling shipment.</div>`;
+
+                const inTransitHtml = (s.shipments || []).length
+                    ? s.shipments.map(sh => {
+                        const d = DRUGS.find(x => x.id === sh.drugId);
+                        return `<div class="bg-[#0a101d] border border-sky-500/30 p-2.5 rounded-lg flex items-center justify-between text-[13px]">
+                            <span class="text-slate-200"><b>${sh.qty}x ${d ? d.name : sh.drugId}</b> -> ${sh.to} (${sh.stealth ? "Stealth" : "Courier"})</span>
+                            <span class="mono text-sky-300 font-semibold">${sh.daysLeft}d left</span>
+                        </div>`;
+                    }).join("")
+                    : `<div class="text-[13px] text-slate-500">No shipments currently in transit.</div>`;
+
+                const stashEntries = [];
+                Object.keys(s.stashByBorough || {}).forEach(b => {
+                    Object.keys(s.stashByBorough[b] || {}).forEach(dId => {
+                        const q = s.stashByBorough[b][dId];
+                        if (q > 0) stashEntries.push({ b, dId, q });
+                    });
+                });
+
+                const stashHtml = stashEntries.length
+                    ? stashEntries.map(st => {
+                        const d = DRUGS.find(x => x.id === st.dId);
+                        const here = st.b === s.location;
+                        return `<div class="bg-[#0a101d] border border-emerald-500/30 p-2.5 rounded-lg flex items-center justify-between gap-2 text-[13px]">
+                            <span class="text-slate-200"><b>${st.q}x ${d ? d.name : st.dId}</b> in ${st.b}</span>
+                            <button type="button" onclick="GameState.claimStash('${st.b}', '${st.dId}')" ${!here || s.coatUsed >= s.coatMax ? "disabled" : ""}
+                                class="btn-cyber min-h-[32px] bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold px-2.5 py-1 rounded-md mono text-[12px]">
+                                ${here ? "Claim" : "Go there"}
+                            </button>
+                        </div>`;
+                    }).join("")
+                    : `<div class="text-[13px] text-slate-500">No stash stored in regional Safe Houses yet.</div>`;
+
+                DOM["logistics-body"].innerHTML = `
+                    ${sendForm}
+                    <div class="flex flex-col gap-1.5">
+                        <div class="text-[12px] uppercase tracking-wider text-slate-400 font-semibold">In Transit</div>
+                        ${inTransitHtml}
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                        <div class="text-[12px] uppercase tracking-wider text-slate-400 font-semibold">Safe House Stashes</div>
+                        ${stashHtml}
+                    </div>
+                `;
+                const dlg = DOM["logistics-modal"];
+                if (dlg && typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+            }
+
+            function submitShipment(stealth) {
+                const drugEl = document.getElementById("ship-drug");
+                const destEl = document.getElementById("ship-dest");
+                const qtyEl = document.getElementById("ship-qty");
+                if (!drugEl || !destEl || !qtyEl) return;
+                GameState.sendShipment(drugEl.value, Number(qtyEl.value) || 1, destEl.value, stealth);
+            }
+
+            function closeLogisticsModal() {
+                const dlg = DOM["logistics-modal"];
+                if (dlg && dlg.open) dlg.close();
+            }
+
+            function openContactsModal() {
+                if (GameState.raw.busy) return;
+                const s = GameState.raw;
+                const rt = getRepTier(s.rep);
+                if (DOM["contacts-rep-summary"]) {
+                    DOM["contacts-rep-summary"].innerText = `Rep ${s.rep || 0}/100 (${rt.title}) · Buy -${Math.round(rt.buyDisc * 100)}% · Sell +${Math.round(rt.sellBonus * 100)}% · Loan Cap $${rt.loanCap.toLocaleString()}`;
+                }
+
+                const ct = s.activeContract;
+                const cards = CONTACTS_ROSTER.map(c => {
+                    const isMine = ct && ct.contactId === c.id;
+                    let actionBtn = "";
+                    if (isMine) {
+                        const d = DRUGS.find(x => x.id === ct.drugId);
+                        const ready = s.location === ct.targetBorough && (s.inventory[ct.drugId] || 0) >= ct.qty;
+                        actionBtn = `<div class="mt-2 pt-2 border-t border-slate-800 flex items-center justify-between gap-2 text-[12px]">
+                            <span class="text-fuchsia-200">Deliver <b>${ct.qty}x ${d ? d.name : ct.drugId}</b> to ${ct.targetBorough} (by D${ct.expiresDay}) for <b>+$${ct.rewardCash.toLocaleString()}</b></span>
+                            <button type="button" onclick="GameState.completeContract()" ${ready ? "" : "disabled"}
+                                class="btn-cyber min-h-[32px] bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold px-2.5 py-1 rounded-md shrink-0">
+                                ${ready ? "Deliver" : "Pending"}
+                            </button>
+                        </div>`;
+                    } else if (!ct) {
+                        actionBtn = `<div class="mt-2 pt-2 border-t border-slate-800 flex justify-end">
+                            <button type="button" onclick="GameState.acceptContract('${c.id}')"
+                                class="btn-cyber min-h-[32px] bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400/55 text-fuchsia-200 font-semibold px-3 py-1 rounded-md text-[12px]">
+                                Take Contract
+                            </button>
+                        </div>`;
+                    }
+
+                    return `<div class="bg-[#0d1322] border border-slate-800/90 p-3 rounded-xl">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold mono text-sm shrink-0 border" style="background: ${c.color}22; border-color: ${c.color}88; color: ${c.color}">
+                                ${c.initials}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <span class="text-sm font-semibold text-white">${c.name}</span>
+                                    <span class="mono text-[11px] px-2 py-0.5 rounded bg-slate-800/90 text-slate-300">${c.borough}</span>
+                                </div>
+                                <div class="text-[12px] text-slate-400">${c.role}</div>
+                                <p class="text-[13px] text-slate-300 mt-1 italic">"${c.quote}"</p>
+                            </div>
+                        </div>
+                        ${actionBtn}
+                    </div>`;
+                }).join("");
+
+                DOM["contacts-list"].innerHTML = cards;
+                const dlg = DOM["contacts-modal"];
+                if (dlg && typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+            }
+
+            function closeContactsModal() {
+                const dlg = DOM["contacts-modal"];
+                if (dlg && dlg.open) dlg.close();
+            }
+
             // Trade Modal Handlers
             function openTradeModal(mode, drugId) {
                 const s = GameState.raw;
@@ -2238,10 +2810,11 @@
                     maxAmt = Math.min(s.cash, s.debt);
                     title = "Repay Loan Shark";
                 } else if (mode === "borrow") {
-                    maxAmt = Math.min(10000, Math.max(0, 25000 - s.debt));
-                    title = "Borrow Cash (10%/day)";
+                    const cap = GameState.getLoanCap();
+                    maxAmt = Math.min(10000, Math.max(0, cap - s.debt));
+                    title = `Borrow Cash (10%/day · Cap $${cap.toLocaleString()})`;
                     if (maxAmt <= 0) {
-                        logMsg("The Shark won't lend more — debt cap is $25,000.", "text-amber-300");
+                        logMsg(`The Shark won't lend more — your Rep debt cap is $${cap.toLocaleString()}.`, "text-amber-300");
                         return;
                     }
                 } else if (mode === "deposit") {
@@ -2380,6 +2953,11 @@
                 closeBurnerModal,
                 openTurfModal,
                 closeTurfModal,
+                openLogisticsModal,
+                closeLogisticsModal,
+                submitShipment,
+                openContactsModal,
+                closeContactsModal,
                 openTradeModal,
                 closeTradeModal,
                 syncTradeQty,
@@ -2417,6 +2995,10 @@
         window.closeBurnerModal = UIManager.closeBurnerModal;
         window.openTurfModal = UIManager.openTurfModal;
         window.closeTurfModal = UIManager.closeTurfModal;
+        window.openLogisticsModal = UIManager.openLogisticsModal;
+        window.closeLogisticsModal = UIManager.closeLogisticsModal;
+        window.openContactsModal = UIManager.openContactsModal;
+        window.closeContactsModal = UIManager.closeContactsModal;
 
         const ViewportEngine = (function() {
             const LOGICAL_W = 800;
@@ -4875,7 +5457,7 @@
                 setStatus,
                 setMode: m => { anim.mode = m; },
                 resetAnim: () => { anim.mode = "STREET"; anim.timer = 0; },
-                startSubwayTrip: borough => { anim.mode = "SUBWAY_RIDE"; anim.targetBorough = borough; anim.timer = 0; },
+                startSubwayTrip: borough => { anim.mode = "SUBWAY_RIDE"; anim.targetBorough = borough; anim.timer = 0; AudioSystem.setSceneMood("subway"); },
                 startRideshareTrip: (borough, service) => { anim.mode = "RIDESHARE_RIDE"; anim.targetBorough = borough; anim.rideService = service; anim.timer = 0; },
                 startDealAnim: type => { anim.mode = "DEAL"; anim.dealType = type; anim.timer = 0; },
                 startBodegaAnim: itemId => { anim.mode = "BODEGA_EAT"; anim.bodegaItemId = itemId; anim.timer = 0; },
@@ -4925,6 +5507,8 @@
                 UIManager.closeArmoryModal();
                 UIManager.closeBurnerModal();
                 UIManager.closeTurfModal();
+                UIManager.closeLogisticsModal();
+                UIManager.closeContactsModal();
                 ViewportEngine.invalidateCache();
                 ViewportEngine.buildStreetCache(GameState.raw.location);
                 ViewportEngine.setStatus(`${GameState.raw.location.toUpperCase()} // ${ViewportEngine.getWeatherLabel()}`);
@@ -5017,6 +5601,24 @@
                     const toggled2D = ViewportEngine.toggle3D();
                     const toggledBack3D = ViewportEngine.toggle3D();
                     assert("Unit Testing", "Jersey City & Newark NJ + 3D Canvas View", hasNJ && initial3D && !toggled2D && toggledBack3D, `8 regions + 3D Perspective toggle verified`);
+
+                    GameState.initDefault();
+                    GameState.raw.cash = 10000;
+                    GameState.raw.inventory.weed = 10;
+                    GameState.raw.coatUsed = 10;
+                    GameState.raw.prices.weed = { price: 400, status: "normal" };
+                    const shipped = GameState.sendShipment("weed", 5, "Brooklyn", false, true);
+                    GameState.processArrivingShipments(true);
+                    const landed = (GameState.raw.stashByBorough.Brooklyn && GameState.raw.stashByBorough.Brooklyn.weed) === 5;
+                    const repRaised = GameState.raw.rep > 10;
+                    GameState.acceptContract("elena", true);
+                    const hasContract = Boolean(GameState.raw.activeContract && GameState.raw.activeContract.contactId === "elena");
+                    AudioSystem.setSceneMood("subway");
+                    const subwayMood = AudioSystem.getMood() === "subway";
+                    AudioSystem.setSceneMood("Manhattan");
+                    const manhattanMood = AudioSystem.getMood() === "Manhattan";
+                    const hasEvents = WORLD_EVENTS.length >= 6 && BOROUGH_AUDIO.Bronx && BOROUGH_AUDIO.Manhattan;
+                    assert("Unit Testing", "Logistics, Rep, Events, Contacts & Dynamic Audio", shipped && landed && repRaised && hasContract && subwayMood && manhattanMood && hasEvents, `Drop landed, Rep=${GameState.raw.rep}, ${WORLD_EVENTS.length} events, 8+1 audio moods`);
                 }
 
                 // 2. INTEGRATION FLOW
